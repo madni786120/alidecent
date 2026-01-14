@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Data Import Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .progress {
+            margin-top: 20px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .log {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Firebase Data Import Tool</h1>
+        <p>This tool will import your tools and commands from localStorage to Firebase.</p>
+        
+        <div>
+            <button id="importTools" onclick="importToolsToFirebase()">📊 Import Tools to Firebase</button>
+            <button id="importCommands" onclick="importCommandsToFirebase()">💻 Import Commands to Firebase</button>
+            <button id="checkData" onclick="checkLocalData()">🔍 Check Local Data</button>
+        </div>
+
+        <div id="status" class="status"></div>
+        
+        <div class="progress" id="progressContainer" style="display: none;">
+            <p>Progress: <span id="progressText">0/0</span></p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="log" id="log"></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+      import { getFirestore, collection, doc, setDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+      
+      const firebaseConfig = {
+        apiKey: "AIzaSyDe_uYPCzhzSYWukYMgdNXHRuvGduOIY0w",
+        authDomain: "ali-decent-storage.firebaseapp.com",
+        projectId: "ali-decent-storage",
+        storageBucket: "ali-decent-storage.firebasestorage.app",
+        messagingSenderId: "800572133768",
+        appId: "1:800572133768:web:9f1c2549695745b246aa3d",
+        measurementId: "G-5Z8S16E6YH"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      
+      window.firebaseDB = db;
+      window.firebaseCollection = collection;
+      window.firebaseDoc = doc;
+      window.firebaseSetDoc = setDoc;
+      window.firebaseGetDocs = getDocs;
+      
+      console.log('Firebase initialized!');
+      addLog('✅ Firebase initialized successfully');
+    </script>
+
+    <script>
+        function addLog(message) {
+            const log = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function showStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+        }
+
+        function updateProgress(current, total) {
+            const progressContainer = document.getElementById('progressContainer');
+            const progressText = document.getElementById('progressText');
+            const progressFill = document.getElementById('progressFill');
+            
+            progressContainer.style.display = 'block';
+            progressText.textContent = `${current}/${total}`;
+            const percentage = (current / total) * 100;
+            progressFill.style.width = percentage + '%';
+        }
+
+        function checkLocalData() {
+            addLog('Checking local storage data...');
+            const tools = localStorage.getItem('aliDecentTools');
+            const commands = localStorage.getItem('aliDecentWindowsCommands');
+            
+            if (tools) {
+                const toolsData = JSON.parse(tools);
+                addLog(`✅ Found ${toolsData.length} tools in localStorage`);
+                showStatus(`Found ${toolsData.length} tools and ${commands ? JSON.parse(commands).length : 0} commands in localStorage`, 'success');
+            } else {
+                addLog('❌ No tools found in localStorage');
+                showStatus('No data found in localStorage. Please use the admin panel first to save some data.', 'error');
+            }
+            
+            if (commands) {
+                const commandsData = JSON.parse(commands);
+                addLog(`✅ Found ${commandsData.length} commands in localStorage`);
+            } else {
+                addLog('❌ No commands found in localStorage');
+            }
+        }
+
+        async function importToolsToFirebase() {
+            addLog('Starting tools import to Firebase...');
+            const button = document.getElementById('importTools');
+            button.disabled = true;
+            
+            try {
+                const toolsJson = localStorage.getItem('aliDecentTools');
+                if (!toolsJson) {
+                    throw new Error('No tools found in localStorage');
+                }
+                
+                const tools = JSON.parse(toolsJson);
+                addLog(`Found ${tools.length} tools to import`);
+                showStatus(`Importing ${tools.length} tools to Firebase...`, 'info');
+                
+                const toolsCollection = window.firebaseCollection(window.firebaseDB, 'tools');
+                
+                for (let i = 0; i < tools.length; i++) {
+                    const tool = tools[i];
+                    const toolDoc = window.firebaseDoc(toolsCollection, tool.id.toString());
+                    await window.firebaseSetDoc(toolDoc, tool);
+                    
+                    updateProgress(i + 1, tools.length);
+                    addLog(`✅ Imported tool ${i + 1}/${tools.length}: ${tool.heading}`);
+                }
+                
+                showStatus(`✅ Successfully imported ${tools.length} tools to Firebase!`, 'success');
+                addLog(`🎉 Import completed! ${tools.length} tools saved to Firebase`);
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                addLog(`❌ Error during import: ${error.message}`);
+                console.error(error);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function importCommandsToFirebase() {
+            addLog('Starting commands import to Firebase...');
+            const button = document.getElementById('importCommands');
+            button.disabled = true;
+            
+            try {
+                const commandsJson = localStorage.getItem('aliDecentWindowsCommands');
+                if (!commandsJson) {
+                    throw new Error('No commands found in localStorage');
+                }
+                
+                const commands = JSON.parse(commandsJson);
+                addLog(`Found ${commands.length} commands to import`);
+                showStatus(`Importing ${commands.length} commands to Firebase...`, 'info');
+                
+                const commandsCollection = window.firebaseCollection(window.firebaseDB, 'commands');
+                
+                for (let i = 0; i < commands.length; i++) {
+                    const cmd = commands[i];
+                    // Ensure ID exists
+                    if (!cmd.id) {
+                        cmd.id = i + 1;
+                    }
+                    const cmdDoc = window.firebaseDoc(commandsCollection, cmd.id.toString());
+                    await window.firebaseSetDoc(cmdDoc, cmd);
+                    
+                    updateProgress(i + 1, commands.length);
+                    addLog(`✅ Imported command ${i + 1}/${commands.length}: ${cmd.name}`);
+                }
+                
+                showStatus(`✅ Successfully imported ${commands.length} commands to Firebase!`, 'success');
+                addLog(`🎉 Import completed! ${commands.length} commands saved to Firebase`);
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                addLog(`❌ Error during import: ${error.message}`);
+                console.error(error);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        // Check data on load
+        window.addEventListener('load', () => {
+            setTimeout(checkLocalData, 1000);
+        });
+    </script>
+</body>
+</html>

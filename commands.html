@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows Commands - Ali Decent Tools</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="admin.css">
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+      import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+      import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+      
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyDe_uYPCzhzSYWukYMgdNXHRuvGduOIY0w",
+        authDomain: "ali-decent-storage.firebaseapp.com",
+        projectId: "ali-decent-storage",
+        storageBucket: "ali-decent-storage.firebasestorage.app",
+        messagingSenderId: "800572133768",
+        appId: "1:800572133768:web:9f1c2549695745b246aa3d",
+        measurementId: "G-5Z8S16E6YH"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+      
+      // Make Firebase globally available with all needed functions
+      window.firebaseApp = app;
+      window.firebaseDB = db;
+      window.firebaseAuth = auth;
+      window.firebaseCollection = collection;
+      window.firebaseDoc = doc;
+      window.firebaseGetDoc = getDoc;
+      window.firebaseSetDoc = setDoc;
+      window.firebaseOnSnapshot = onSnapshot;
+      window.firebaseDeleteDoc = deleteDoc;
+      window.firebaseSignInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.firebaseSignOut = signOut;
+      window.firebaseOnAuthStateChanged = onAuthStateChanged;
+      
+      // Set flag that Firebase is ready
+      window.firebaseReady = true;
+      window.dispatchEvent(new Event('firebaseReady'));
+      
+      console.log('Firebase initialized successfully for commands!');
+    </script>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark-bg: #0a0a0f;
+            --dark-card: #1a1a2e;
+            --dark-border: rgba(99, 102, 241, 0.2);
+            --dark-text: #e4e4e7;
+            --dark-muted: #71717a;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #e4e4e7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(15, 15, 25, 0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: conic-gradient(from 0deg, #6366f1, #8b5cf6, #ec4899, #f59e0b, #10b981, #6366f1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 8s linear infinite;
+            position: relative;
+        }
+
+        .logo::after {
+            content: 'AD';
+            position: absolute;
+            inset: 3px;
+            background: var(--dark-bg);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: #a1a1aa;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary {
+            background: rgba(30, 30, 40, 0.7);
+            color: #cbd5e1;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(50, 50, 70, 0.7);
+            transform: translateY(-2px);
+        }
+        
+        .panel {
+            background: rgba(15, 15, 25, 0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .panel-body {
+            padding: 20px;
+        }
+        
+        .search-filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #71717a;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(30, 30, 40, 0.7);
+            color: #e4e4e7;
+            font-size: 1rem;
+        }
+        
+        .filter-select {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(30, 30, 40, 0.7);
+            color: #e4e4e7;
+            font-size: 1rem;
+            min-width: 180px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: left;
+            padding: 15px;
+            background: rgba(30, 30, 40, 0.7);
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: rgba(50, 50, 70, 0.3);
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+        }
+        
+        .badge-purple {
+            background: rgba(139, 92, 246, 0.2);
+            color: #c4b5fd;
+        }
+        
+        code {
+            background: rgba(30, 30, 40, 0.7);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .btn-icon {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+        
+        .btn-icon:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: #c7d2fe;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: #1e1e2a;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: #c7d2fe;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(30, 30, 40, 0.7);
+            color: #e4e4e7;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .hint {
+            font-size: 0.85rem;
+            color: #71717a;
+            margin-top: 5px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 350px;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+        
+        .toast.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        
+        /* Login Overlay */
+        .modal-overlay.active.login-overlay {
+            background: rgba(0, 0, 0, 0.9);
+        }
+        
+        .login-modal {
+            max-width: 420px;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .search-filter-bar {
+                flex-direction: column;
+            }
+            
+            .search-box, .filter-select {
+                width: 100%;
+            }
+            
+            .header-actions {
+                flex-wrap: wrap;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .logo-section {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .header-actions {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+                font-size: 0.85rem;
+            }
+            
+            .modal {
+                margin: 10px;
+                width: calc(100% - 20px);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px 10px;
+            }
+            
+            .panel-body {
+                padding: 15px 10px;
+            }
+            
+            .search-filter-bar {
+                gap: 10px;
+            }
+            
+            th, td {
+                padding: 8px 3px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Scroll animation for buttons */
+        .btn {
+            animation: scrollAnimation 0.5s ease-out;
+        }
+        
+        @keyframes scrollAnimation {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Login Overlay -->
+    <div class="modal-overlay active login-overlay" id="loginOverlay">
+        <div class="modal login-modal">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <div style="width: 100%; text-align: center;">
+                    <div class="logo" style="margin: 0 auto 15px;"></div>
+                    <h3 style="font-size: 1.5rem;">🔐 Admin Access</h3>
+                    <p style="color: var(--dark-muted); font-size: 0.9rem; margin-top: 8px;">Enter password to continue</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="event.preventDefault(); checkPassword();">
+                    <div class="form-group">
+                        <label for="usernameInput">Username</label>
+                        <input type="text" id="usernameInput" placeholder="Enter username" autofocus required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordInput">Password</label>
+                        <input type="password" id="passwordInput" placeholder="Enter admin password" required>
+                        <p class="hint" id="loginError" style="color: #ef4444; display: none;">❌ Incorrect credentials. Try again.</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                        🔓 Unlock Admin Panel
+                    </button>
+                </form>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" class="btn btn-secondary" style="font-size: 0.85rem;">
+                        ← Back to Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (hidden until authenticated) -->
+    <div class="container" id="mainContent" style="display: none;">
+        <header>
+            <div class="logo-section">
+                <div class="logo"></div>
+                <div class="logo-text">
+                    <h1>Windows Commands</h1>
+                    <p>Manage Windows CMD and PowerShell Commands</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="openAddCommandModal()">
+                    ➕ Add New Command
+                </button>
+                <!-- Export to JSON Button -->
+                <button class="btn btn-secondary" onclick="exportToJSON()">
+                    📥 Export JSON
+                </button>
+                <!-- Import from JSON Button -->
+                <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+                    📤 Import JSON
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importFromJSON(event)">
+                <!-- Added Save Settings Button -->
+                <button class="btn btn-secondary" onclick="saveSettings()">
+                    💾 Save Settings
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    🌐 View Site
+                </a>
+                <button class="btn btn-secondary" onclick="logoutAdmin()" title="Logout">
+                    🚪 Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>📋 All Commands</h2>
+            </div>
+            <div class="panel-body">
+                <!-- Search and Filter -->
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search commands by name or description...">
+                    </div>
+                    <select class="filter-select" id="commandTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="CMD">CMD</option>
+                        <option value="PowerShell">PowerShell</option>
+                    </select>
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 100px;">Type</th>
+                                <th style="width: 250px;">Name</th>
+                                <th>Command</th>
+                                <th style="width: 120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="commandsTableBody">
+                            <!-- Commands will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Command Modal -->
+    <div class="modal-overlay" id="addCommandModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="commandModalTitle">➕ Add Windows Command</h3>
+                <button class="modal-close" onclick="closeAddCommandModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="commandForm" onsubmit="event.preventDefault(); saveCommand();">
+                    <div class="form-group">
+                        <label for="commandType">Command Type *</label>
+                        <select id="commandType" required>
+                            <option value="">Select Type</option>
+                            <option value="CMD">CMD</option>
+                            <option value="PowerShell">PowerShell</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="commandName">Command Name *</label>
+                        <input type="text" id="commandName" placeholder="e.g., Check IP Address" required>
+                        <p class="hint">A descriptive name for this command</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="commandText">Command *</label>
+                        <textarea id="commandText" placeholder="e.g., ipconfig /all" required style="font-family: 'Courier New', monospace;"></textarea>
+                        <p class="hint">The actual command to execute</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="commandDesc">Description</label>
+                        <textarea id="commandDesc" placeholder="What does this command do?"></textarea>
+                        <p class="hint">Optional description of what this command does</p>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddCommandModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveCommand()">💾 Save Command</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3>⚠️ Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-confirm">
+                    <div class="icon">🗑️</div>
+                    <h4>Delete this command?</h4>
+                    <p>You are about to delete <span class="command-name" id="deleteCommandName"></span></p>
+                    <p>This action cannot be undone.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="commands-footer">
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <div class="logo"></div>
+                <div class="logo-text">
+                    <h3>Ali Decent Tools</h3>
+                    <p>© <span id="currentYear"></span> All rights reserved</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="index.html" class="btn btn-secondary">🌐 View Site</a>
+                <a href="admin.html" class="btn btn-secondary">🔧 Admin</a>
+            </div>
+        </div>
+    </footer>    <script>
+        const ADMIN_USERNAME = 'doctor';
+        const ADMIN_PASSWORD = 'raza@260286';
+        const AUTH_KEY = 'aliDecentAdminAuth';
+        const COMMANDS_KEY = 'aliDecentWindowsCommands';
+        
+        let windowsCommands = [];
+        let editingCommandIndex = -1;
+        let deletingCommandIndex = -1;
+        let unsubscribeCommandsListener = null; // For Firebase listener
+        
+        // Check if already authenticated
+        function checkAuth() {
+            // Check Firebase authentication first
+            if (window.firebaseAuth && window.firebaseOnAuthStateChanged) {
+                window.firebaseOnAuthStateChanged(window.firebaseAuth, (user) => {
+                    if (user) {
+                        console.log('User authenticated via Firebase (Commands)');
+                        unlockAdmin();
+                    }
+                });
+            } else {
+                // Fallback to localStorage
+                const auth = localStorage.getItem(AUTH_KEY);
+                if (auth === 'true') {
+                    unlockAdmin();
+                }
+            }
+        }
+        
+        // Check password with Firebase
+        async function checkPassword() {
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const error = document.getElementById('loginError');
+            
+            // Try Firebase authentication first
+            if (window.firebaseAuth && window.firebaseSignInWithEmailAndPassword) {
+                try {
+                    await window.firebaseSignInWithEmailAndPassword(
+                        window.firebaseAuth, 
+                        usernameInput.value + "@ali-decent-tools.com", // Create email from username
+                        passwordInput.value
+                    );
+                    console.log('Logged in via Firebase successfully (Commands)');
+                    unlockAdmin();
+                } catch (error) {
+                    console.log('Firebase auth failed, trying hardcoded credentials:', error.message);
+                    // If Firebase auth fails, check hardcoded credentials as fallback
+                    if (usernameInput.value === ADMIN_USERNAME && passwordInput.value === ADMIN_PASSWORD) {
+                        // Save to localStorage as fallback
+                        localStorage.setItem(AUTH_KEY, 'true');
+                        unlockAdmin();
+                    } else {
+                        showError();
+                    }
+                }
+            } else {
+                // Fallback to hardcoded credentials
+                if (usernameInput.value === ADMIN_USERNAME && passwordInput.value === ADMIN_PASSWORD) {
+                    localStorage.setItem(AUTH_KEY, 'true');
+                    unlockAdmin();
+                } else {
+                    showError();
+                }
+            }
+        }
+        
+        function showError() {
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const error = document.getElementById('loginError');
+            
+            error.style.display = 'block';
+            usernameInput.value = '';
+            passwordInput.value = '';
+            usernameInput.focus();
+            // Shake animation
+            usernameInput.style.animation = 'shake 0.5s';
+            passwordInput.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                usernameInput.style.animation = '';
+                passwordInput.style.animation = '';
+            }, 500);
+        }
+        
+        // Unlock admin panel
+        function unlockAdmin() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            loadCommands();
+            renderCommandsTable();
+            setupEventListeners();
+        }
+        
+        // Logout function
+        function logoutAdmin() {
+            // Try Firebase logout first
+            if (window.firebaseAuth && window.firebaseSignOut) {
+                window.firebaseSignOut(window.firebaseAuth).then(() => {
+                    // Also clear localStorage
+                    localStorage.removeItem(AUTH_KEY);
+                    window.location.reload();
+                }).catch((error) => {
+                    console.error("Error signing out: ", error);
+                    // Fallback to localStorage
+                    localStorage.removeItem(AUTH_KEY);
+                    window.location.reload();
+                });
+            } else {
+                // Fallback to localStorage
+                localStorage.removeItem(AUTH_KEY);
+                window.location.reload();
+            }
+        }
+        
+        // Save settings function
+        function saveSettings() {
+            showToast('Settings saved successfully!', 'success');
+        }
+
+        // Export commands to JSON
+        function exportToJSON() {
+            const dataStr = JSON.stringify(windowsCommands, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+            const exportFileDefaultName = 'windows_commands.json';
+
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            showToast('Commands exported successfully!', 'success');
+        }
+
+        // Import commands from JSON
+        function importFromJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedCommands = JSON.parse(e.target.result);
+
+                    // Validate the imported data
+                    if (!Array.isArray(importedCommands)) {
+                        showToast('Invalid JSON format. Expected an array.', 'error');
+                        return;
+                    }
+
+                    // Check if each command has required fields
+                    const isValid = importedCommands.every(cmd =>
+                        cmd.id && cmd.type && cmd.name && cmd.command
+                    );
+
+                    if (!isValid) {
+                        showToast('Invalid command structure. Each command must have id, type, name, and command fields.', 'error');
+                        return;
+                    }
+
+                    // Confirm import
+                    if (confirm(`Import ${importedCommands.length} commands? This will replace your current commands.`)) {
+                        // Update commands array
+                        windowsCommands = importedCommands;
+
+                        // Save to Firebase/localStorage
+                        saveCommands();
+                        renderCommandsTable();
+
+                        showToast('Commands imported successfully!', 'success');
+                    }
+                } catch (error) {
+                    console.error('Error parsing JSON:', error);
+                    showToast('Error parsing JSON file. Please check the file format.', 'error');
+                }
+            };
+
+            reader.readAsText(file);
+
+            // Reset the input so the same file can be selected again
+            event.target.value = '';
+        }
+        
+        // Load commands from Firebase or localStorage
+        async function loadCommands() {
+            try {
+                // Check if Firebase is available
+                if (window.firebaseDB && window.firebaseCollection && window.firebaseOnSnapshot) {
+                    console.log('Setting up Firebase listener for commands...');
+                    // Set up real-time listener for commands data
+                    const commandsCollection = window.firebaseCollection(window.firebaseDB, 'commands');
+                    
+                    // Remove previous listener if exists
+                    if (unsubscribeCommandsListener) {
+                        unsubscribeCommandsListener();
+                    }
+                    
+                    // Set up new listener
+                    unsubscribeCommandsListener = window.firebaseOnSnapshot(commandsCollection, (snapshot) => {
+                        console.log('Firebase snapshot received for commands, documents:', snapshot.size);
+                        windowsCommands = [];
+                        snapshot.forEach((doc) => {
+                            const command = doc.data();
+                            command.id = parseInt(doc.id); // Convert document ID to number
+                            windowsCommands.push(command);
+                        });
+                        
+                        // If no commands exist, initialize with default data
+                        if (windowsCommands.length === 0) {
+                            console.log('No commands in Firebase, using default data');
+                            windowsCommands = [
+                                { id: 1, type: 'CMD', name: 'Check IP Configuration', command: 'ipconfig /all', description: 'Display detailed IP configuration' },
+                                { id: 2, type: 'CMD', name: 'List Running Processes', command: 'tasklist', description: 'Show all running processes' },
+                                { id: 3, type: 'CMD', name: 'Ping Google', command: 'ping google.com', description: 'Test network connectivity' },
+                                { id: 4, type: 'PowerShell', name: 'Get System Info', command: 'Get-ComputerInfo', description: 'Display detailed system information' },
+                                { id: 5, type: 'PowerShell', name: 'List Services', command: 'Get-Service', description: 'List all Windows services' },
+                                { id: 6, type: 'PowerShell', name: 'Check Disk Space', command: 'Get-PSDrive -PSProvider FileSystem', description: 'Show available disk space' }
+                            ];
+                            saveCommands(); // This will save to Firebase
+                        } else {
+                            console.log('Loaded', windowsCommands.length, 'commands from Firebase');
+                        }
+                        
+                        renderCommandsTable();
+                    }, (error) => {
+                        console.error("Error listening to commands data: ", error);
+                        // Fallback to localStorage
+                        loadFromLocalStorage();
+                    });
+                } else {
+                    console.log('Firebase not available, using localStorage');
+                    // Fallback to localStorage if Firebase not available
+                    loadFromLocalStorage();
+                }
+            } catch (error) {
+                console.error("Error loading commands: ", error);
+                // Fallback to localStorage
+                loadFromLocalStorage();
+            }
+        }
+        
+        // Fallback method to load from localStorage
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem(COMMANDS_KEY);
+            if (saved) {
+                windowsCommands = JSON.parse(saved);
+            } else {
+                // Default commands
+                windowsCommands = [
+                    { id: 1, type: 'CMD', name: 'Check IP Configuration', command: 'ipconfig /all', description: 'Display detailed IP configuration' },
+                    { id: 2, type: 'CMD', name: 'List Running Processes', command: 'tasklist', description: 'Show all running processes' },
+                    { id: 3, type: 'CMD', name: 'Ping Google', command: 'ping google.com', description: 'Test network connectivity' },
+                    { id: 4, type: 'PowerShell', name: 'Get System Info', command: 'Get-ComputerInfo', description: 'Display detailed system information' },
+                    { id: 5, type: 'PowerShell', name: 'List Services', command: 'Get-Service', description: 'List all Windows services' },
+                    { id: 6, type: 'PowerShell', name: 'Check Disk Space', command: 'Get-PSDrive -PSProvider FileSystem', description: 'Show available disk space' }
+                ];
+                saveToLocalStorage();
+            }
+        }
+        
+        // Save commands to Firebase
+        async function saveCommands() {
+            try {
+                // Check if Firebase is available
+                if (window.firebaseDB && window.firebaseCollection && window.firebaseDoc && window.firebaseSetDoc) {
+                    console.log('Saving', windowsCommands.length, 'commands to Firebase...');
+                    // Save each command as a separate document
+                    const commandsCollection = window.firebaseCollection(window.firebaseDB, 'commands');
+                    
+                    // Save each command
+                    for (const cmd of windowsCommands) {
+                        const commandDoc = window.firebaseDoc(commandsCollection, cmd.id.toString());
+                        await window.firebaseSetDoc(commandDoc, cmd);
+                    }
+                    
+                    console.log('Successfully saved all commands to Firebase!');
+                    
+                    // Also save to localStorage as backup
+                    saveToLocalStorage();
+                } else {
+                    console.log('Firebase not available, saving to localStorage only');
+                    // Fallback to localStorage if Firebase not available
+                    saveToLocalStorage();
+                }
+            } catch (error) {
+                console.error("Error saving commands to Firebase: ", error);
+                // Fallback to localStorage
+                saveToLocalStorage();
+            }
+        }
+        
+        // Fallback method to save to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem(COMMANDS_KEY, JSON.stringify(windowsCommands));
+        }
+        
+        // Save command - Updated to work with Firebase
+        function saveCommand() {
+            const type = document.getElementById('commandType').value;
+            const name = document.getElementById('commandName').value.trim();
+            const command = document.getElementById('commandText').value.trim();
+            const description = document.getElementById('commandDesc').value.trim();
+            
+            if (!type || !name || !command) {
+                showToast('Please fill in all required fields!', 'error');
+                return;
+            }
+            
+            const cmdObj = { type, name, command, description };
+            
+            if (editingCommandIndex >= 0) {
+                // Find the command by ID instead of index since IDs are preserved
+                const existingCmdIndex = windowsCommands.findIndex(cmd => cmd.id === editingCommandIndex);
+                if (existingCmdIndex >= 0) {
+                    windowsCommands[existingCmdIndex] = {...windowsCommands[existingCmdIndex], ...cmdObj};
+                    showToast('Command updated successfully!', 'success');
+                }
+            } else {
+                // Generate new ID
+                const newId = windowsCommands.length > 0 ? Math.max(...windowsCommands.map(c => c.id)) + 1 : 1;
+                windowsCommands.push({...cmdObj, id: newId});
+                showToast('Command added successfully!', 'success');
+            }
+            
+            saveCommands(); // This will trigger the listener to update UI
+            renderCommandsTable();
+            closeAddCommandModal();
+        }
+        
+        // Confirm delete - Updated to work with Firebase
+        function confirmDelete() {
+            if (deletingCommandIndex >= 0) {
+                windowsCommands = windowsCommands.filter(cmd => cmd.id !== deletingCommandIndex);
+                saveCommands(); // This will trigger the listener to update UI
+                renderCommandsTable();
+                showToast('Command deleted successfully!', 'success');
+                closeDeleteModal();
+            }
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search
+            document.getElementById('searchInput').addEventListener('input', filterCommands);
+            
+            // Category filter
+            document.getElementById('commandTypeFilter').addEventListener('change', filterCommands);
+        }
+        
+        // Filter commands
+        function filterCommands() {
+            renderCommandsTable();
+        }
+        
+        // Open add command modal
+        function openAddCommandModal() {
+            editingCommandIndex = -1;
+            document.getElementById('commandModalTitle').textContent = '➕ Add Windows Command';
+            document.getElementById('commandForm').reset();
+            document.getElementById('addCommandModal').classList.add('active');
+        }
+        
+        // Close add command modal
+        function closeAddCommandModal() {
+            document.getElementById('addCommandModal').classList.remove('active');
+            editingCommandIndex = -1;
+        }
+        
+        // Edit command
+        function editCommand(index) {
+            editingCommandIndex = index;
+            const cmd = windowsCommands.find(c => c.id === index);
+            
+            if (cmd) {
+                document.getElementById('commandModalTitle').textContent = '✏️ Edit Command';
+                document.getElementById('commandType').value = cmd.type;
+                document.getElementById('commandName').value = cmd.name;
+                document.getElementById('commandText').value = cmd.command;
+                document.getElementById('commandDesc').value = cmd.description || '';
+                
+                document.getElementById('addCommandModal').classList.add('active');
+            }
+        }
+        
+        // Open delete modal
+        function openDeleteModal(index) {
+            deletingCommandIndex = index;
+            const cmd = windowsCommands.find(c => c.id === index);
+            if (cmd) {
+                document.getElementById('deleteCommandName').textContent = cmd.name;
+                document.getElementById('deleteModal').classList.add('active');
+            }
+        }
+        
+        // Close delete modal
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            deletingCommandIndex = -1;
+        }
+        
+        // Render commands table
+        function renderCommandsTable() {
+            const tbody = document.getElementById('commandsTableBody');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filter = document.getElementById('commandTypeFilter').value;
+            
+            let filtered = windowsCommands;
+            
+            // Apply search filter
+            if (search) {
+                filtered = filtered.filter(cmd => 
+                    cmd.name.toLowerCase().includes(search) || 
+                    (cmd.description && cmd.description.toLowerCase().includes(search))
+                );
+            }
+            
+            // Apply type filter
+            if (filter) {
+                filtered = filtered.filter(cmd => cmd.type === filter);
+            }
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: var(--dark-muted);">No commands found. Add your first command!</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = filtered.map((cmd, index) => {
+                const originalIndex = cmd.id;
+                return `
+                    <tr style="border-bottom: 2px solid rgba(99, 102, 241, 0.15);">
+                        <td style="padding: 20px 15px;"><span class="badge ${cmd.type === 'CMD' ? 'badge-blue' : 'badge-purple'}">${cmd.type}</span></td>
+                        <td style="padding: 20px 15px;"><strong>${cmd.name}</strong></td>
+                        <td style="padding: 20px 15px;"><code style="display: block; white-space: pre-wrap; word-break: break-all;">${cmd.command}</code></td>
+                        <td style="padding: 20px 15px;">
+                            <button class="btn-icon" onclick="copyCommand('${cmd.command.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" title="Copy to clipboard">📋</button>
+                            <button class="btn-icon" onclick="editCommand(${originalIndex})" title="Edit">✏️</button>
+                            <button class="btn-icon" onclick="openDeleteModal(${originalIndex})" title="Delete">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Copy command to clipboard
+        function copyCommand(command) {
+            navigator.clipboard.writeText(command).then(() => {
+                showToast('Command copied to clipboard!', 'success');
+            }).catch(() => {
+                showToast('Failed to copy command', 'error');
+            });
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // Check auth on page load
+        checkAuth();
+                
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        // Add shake animation to styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-10px); }
+                40%, 80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

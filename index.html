@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Decent Tools - Your Ultimate Resource Hub</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            animation: {
+              'gradient': 'gradient 8s linear infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+              'spin-slow': 'spin 8s linear infinite',
+              'hero-bg': 'hero-bg 20s ease-in-out infinite',
+              'first': 'moveVertical 30s ease infinite',
+              'second': 'moveInCircle 20s reverse infinite',
+              'third': 'moveInCircle 40s linear infinite',
+              'fourth': 'moveHorizontal 40s ease infinite',
+              'fifth': 'moveInCircle 20s ease infinite',
+            },
+            keyframes: {
+              moveHorizontal: {
+                "0%": {
+                  transform: "translateX(-50%) translateY(-10%)",
+                },
+                "50%": {
+                  transform: "translateX(50%) translateY(10%)",
+                },
+                "100%": {
+                  transform: "translateX(-50%) translateY(-10%)",
+                },
+              },
+              moveInCircle: {
+                "0%": {
+                  transform: "rotate(0deg)",
+                },
+                "50%": {
+                  transform: "rotate(180deg)",
+                },
+                "100%": {
+                  transform: "rotate(360deg)",
+                },
+              },
+              moveVertical: {
+                "0%": {
+                  transform: "translateY(-50%)",
+                },
+                "50%": {
+                  transform: "translateY(50%)",
+                },
+                "100%": {
+                  transform: "translateY(-50%)",
+                },
+              },
+            },
+          }
+        }
+      }
+    </script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+      import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+      
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyDe_uYPCzhzSYWukYMgdNXHRuvGduOIY0w",
+        authDomain: "ali-decent-storage.firebaseapp.com",
+        projectId: "ali-decent-storage",
+        storageBucket: "ali-decent-storage.firebasestorage.app",
+        messagingSenderId: "800572133768",
+        appId: "1:800572133768:web:9f1c2549695745b246aa3d",
+        measurementId: "G-5Z8S16E6YH"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      
+      // Make Firebase globally available
+      window.firebaseApp = app;
+      window.firebaseDB = db;
+      window.firebaseCollection = collection;
+      window.firebaseOnSnapshot = onSnapshot;
+      
+      // Set flag that Firebase is ready
+      window.firebaseReady = true;
+      window.dispatchEvent(new Event('firebaseReady'));
+      
+      console.log('Firebase initialized successfully for index!');
+    </script>
+    
+
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      body.dark {
+        background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+        color: #e4e4e7;
+      }
+      body.light {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+        color: #1e293b;
+      }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      .dark ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #8b5cf6); border-radius: 5px; }
+      .light ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #3b82f6, #6366f1); border-radius: 5px; }
+      ::-webkit-scrollbar-thumb:hover { opacity: 0.8; }
+      
+      @keyframes gradient {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+      }
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+        50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8), 0 0 60px rgba(139, 92, 246, 0.4); }
+      }
+      
+      @keyframes hero-bg {
+        0%, 100% { 
+          transform: scale(1.05) translateY(0px);
+        }
+        50% { 
+          transform: scale(1.1) translateY(-10px);
+        }
+      }
+      
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Scroll animation for buttons */
+      .btn {
+        animation: scrollAnimation 0.5s ease-out;
+      }
+      
+      @keyframes scrollAnimation {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      /* Responsive styles */
+      @media (max-width: 768px) {
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+        
+        .footer-links {
+          justify-content: center;
+        }
+        
+        .search-box {
+          min-width: 100%;
+        }
+        
+        .category-pills {
+          justify-content: center;
+        }
+        
+        .tool-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .tool-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .header-actions {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        
+        .hero-title {
+          font-size: 2.5rem;
+        }
+      }
+      
+      .logo-gradient {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899, #f59e0b, #6366f1);
+        background-size: 400% 400%;
+        animation: gradient 8s ease infinite;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .card-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .card-shine::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+        transform: rotate(45deg) translateX(-100%);
+        transition: transform 0.6s;
+      }
+      .card-shine:hover::before {
+        transform: rotate(45deg) translateX(100%);
+      }
+      
+      .glass-dark {
+        background: rgba(15, 15, 25, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+      }
+      .glass-light {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+      }
+      
+      .neon-border {
+        position: relative;
+      }
+      .neon-border::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+        background-size: 400% 400%;
+        animation: gradient 4s linear infinite;
+        border-radius: inherit;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .neon-border:hover::after {
+        opacity: 1;
+      }
+    </style>
+</head>
+<body class="dark">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect, useRef } = React;
+
+        // --- Utility function for className ---
+        const cn = (...classes) => {
+            return classes.filter(Boolean).join(' ');
+        };
+
+        // --- Storage Key for localStorage ---
+        const STORAGE_KEY = 'aliDecentTools';
+        
+        // --- Inline SVG Icon Components ---
+        const Icon = ({ children, size = 24, className = '' }) => (
+          <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>{children}</svg>
+        );
+        
+        const Search = ({ size, className }) => <Icon size={size} className={className}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></Icon>;
+        const Sparkles = ({ size, className }) => <Icon size={size} className={className}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></Icon>;
+        const Layers = ({ size, className }) => <Icon size={size} className={className}><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 12.5-8.58 3.9a2 2 0 0 1-1.66 0L2 12.5"/><path d="m22 17.5-8.58 3.9a2 2 0 0 1-1.66 0L2 17.5"/></Icon>;
+        const ArrowUp = ({ size, className }) => <Icon size={size} className={className}><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></Icon>;
+        const Tag = ({ size, className }) => <Icon size={size} className={className}><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></Icon>;
+        const Globe = ({ size, className }) => <Icon size={size} className={className}><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></Icon>;
+        const ExternalLink = ({ size, className }) => <Icon size={size} className={className}><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></Icon>;
+        const Moon = ({ size, className }) => <Icon size={size} className={className}><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></Icon>;
+        const Sun = ({ size, className }) => <Icon size={size} className={className}><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></Icon>;
+        const Monitor = ({ size, className }) => <Icon size={size} className={className}><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></Icon>;
+        const Zap = ({ size, className }) => <Icon size={size} className={className}><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></Icon>;
+        const Star = ({ size, className }) => <Icon size={size} className={className}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></Icon>;
+        const Heart = ({ size, className, fill }) => <Icon size={size} className={className}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill={fill || 'none'}/></Icon>;
+        const Wrench = ({ size, className }) => <Icon size={size} className={className}><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></Icon>;
+        const Download = ({ size, className }) => <Icon size={size} className={className}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></Icon>;
+        const Upload = ({ size, className }) => <Icon size={size} className={className}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></Icon>;
+
+        // --- Dynamic Logo Component ---
+        const DynamicLogo = ({ isDark }) => {
+          return (
+            <div className="relative w-12 h-12 md:w-14 md:h-14">
+              {/* Animated logo similar to admin panel */}
+              <div 
+                className="absolute inset-0 rounded-xl"
+                style={{
+                  background: 'conic-gradient(from 0deg, #6366f1, #8b5cf6, #ec4899, #f59e0b, #10b981, #6366f1)',
+                  animation: 'spin 8s linear infinite',
+                  borderRadius: '12px'
+                }}
+              />
+              {/* Inner content */}
+              <div className={`absolute inset-[3px] rounded-lg flex items-center justify-center font-bold text-xl md:text-2xl ${isDark ? 'bg-zinc-900' : 'bg-white'}`}
+                   style={{ fontFamily: 'Orbitron, sans-serif' }}>
+                <span className="logo-gradient">AD</span>
+              </div>
+            </div>
+          );
+        };
+
+        // --- BackgroundGradientAnimation Component ---
+        const BackgroundGradientAnimation = ({
+          gradientBackgroundStart = "rgb(108, 0, 162)",
+          gradientBackgroundEnd = "rgb(0, 17, 82)",
+          firstColor = "18, 113, 255",
+          secondColor = "221, 74, 255",
+          thirdColor = "100, 220, 255",
+          fourthColor = "200, 50, 50",
+          fifthColor = "180, 180, 50",
+          pointerColor = "140, 100, 255",
+          size = "80%",
+          blendingValue = "hard-light",
+          children,
+          className,
+          interactive = true,
+          containerClassName,
+        }) => {
+          const interactiveRef = useRef(null);
+          const [curX, setCurX] = useState(0);
+          const [curY, setCurY] = useState(0);
+          const [tgX, setTgX] = useState(0);
+          const [tgY, setTgY] = useState(0);
+
+          useEffect(() => {
+            document.body.style.setProperty(
+              "--gradient-background-start",
+              gradientBackgroundStart
+            );
+            document.body.style.setProperty(
+              "--gradient-background-end",
+              gradientBackgroundEnd
+            );
+            document.body.style.setProperty("--first-color", firstColor);
+            document.body.style.setProperty("--second-color", secondColor);
+            document.body.style.setProperty("--third-color", thirdColor);
+            document.body.style.setProperty("--fourth-color", fourthColor);
+            document.body.style.setProperty("--fifth-color", fifthColor);
+            document.body.style.setProperty("--pointer-color", pointerColor);
+            document.body.style.setProperty("--size", size);
+            document.body.style.setProperty("--blending-value", blendingValue);
+          }, []);
+
+          useEffect(() => {
+            function move() {
+              if (!interactiveRef.current) {
+                return;
+              }
+              setCurX(curX + (tgX - curX) / 20);
+              setCurY(curY + (tgY - curY) / 20);
+              interactiveRef.current.style.transform = `translate(${Math.round(
+                curX
+              )}px, ${Math.round(curY)}px)`;
+            }
+            move();
+          }, [tgX, tgY]);
+
+          const handleMouseMove = (event) => {
+            if (interactiveRef.current) {
+              const rect = interactiveRef.current.getBoundingClientRect();
+              setTgX(event.clientX - rect.left);
+              setTgY(event.clientY - rect.top);
+            }
+          };
+
+          const [isSafari, setIsSafari] = useState(false);
+          useEffect(() => {
+            setIsSafari(/^((?!chrome|android).)*safari/i.test(navigator.userAgent));
+          }, []);
+
+          return (
+            <div
+              className={`h-full w-full fixed inset-0 top-0 left-0 overflow-hidden pointer-events-none ${containerClassName}`}
+              style={{
+                background: 'linear-gradient(40deg, var(--gradient-background-start), var(--gradient-background-end))'
+              }}
+            >
+              <svg className="hidden">
+                <defs>
+                  <filter id="blurMe">
+                    <feGaussianBlur
+                      in="SourceGraphic"
+                      stdDeviation="10"
+                      result="blur"
+                    />
+                    <feColorMatrix
+                      in="blur"
+                      mode="matrix"
+                      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
+                      result="goo"
+                    />
+                    <feBlend in="SourceGraphic" in2="goo" />
+                  </filter>
+                </defs>
+              </svg>
+              <div className={className}>{children}</div>
+              <div
+                className={`gradients-container h-full w-full blur-lg ${isSafari ? "blur-2xl" : "[filter:url(#blurMe)_blur(40px)]"}`}
+              >
+                <div
+                  className={`absolute [background:radial-gradient(circle_at_center,_var(--first-color)_0,_var(--first-color)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:center_center] animate-first opacity-100`}
+                ></div>
+                <div
+                  className={`absolute [background:radial-gradient(circle_at_center,_rgba(var(--second-color),_0.8)_0,_rgba(var(--second-color),_0)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%-400px)] animate-second opacity-100`}
+                ></div>
+                <div
+                  className={`absolute [background:radial-gradient(circle_at_center,_rgba(var(--third-color),_0.8)_0,_rgba(var(--third-color),_0)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%+400px)] animate-third opacity-100`}
+                ></div>
+                <div
+                  className={`absolute [background:radial-gradient(circle_at_center,_rgba(var(--fourth-color),_0.8)_0,_rgba(var(--fourth-color),_0)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%-200px)] animate-fourth opacity-70`}
+                ></div>
+                <div
+                  className={`absolute [background:radial-gradient(circle_at_center,_rgba(var(--fifth-color),_0.8)_0,_rgba(var(--fifth-color),_0)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%-800px)_calc(50%+800px)] animate-fifth opacity-100`}
+                ></div>
+
+                {interactive && (
+                  <div
+                    ref={interactiveRef}
+                    onMouseMove={handleMouseMove}
+                    className={`absolute [background:radial-gradient(circle_at_center,_rgba(var(--pointer-color),_0.8)_0,_rgba(var(--pointer-color),_0)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-full h-full -top-1/2 -left-1/2 opacity-70`}
+                  ></div>
+                )}
+              </div>
+            </div>
+          );
+        };
+
+        // --- Dark Mode Toggle Component ---
+        const DarkModeToggle = ({ isDark, toggleDark }) => {
+          return (
+            <button
+              onClick={toggleDark}
+              className={`relative p-3 rounded-xl transition-all duration-300 ${isDark ? 'bg-zinc-800 hover:bg-zinc-700 text-yellow-400' : 'bg-slate-200 hover:bg-slate-300 text-indigo-600'} shadow-lg hover:scale-110`}
+              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              <div className="relative w-6 h-6">
+                <Sun className={`absolute inset-0 transition-all duration-300 ${isDark ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90'}`} size={24} />
+                <Moon className={`absolute inset-0 transition-all duration-300 ${isDark ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0'}`} size={24} />
+              </div>
+            </button>
+          );
+        };
+
+        // --- Default Data (used if localStorage is empty) ---
+        const defaultToolsData = [
+
+          { id: 2, heading: "Remove pictures from socail media", website: "https://stopncii.org", description: "Securely remove non-consensual intimate images from social media platforms." },
+          { id: 3, heading: "Remove result about you", website: "https://www.google.com/search?q=google+removal+request", description: "Request removal of your personal information from Google search results." },
+          { id: 4, heading: "Udemy courses", website: "https://www.4funbox.com/wap/share/filelist?surl=OYcXIbDMIt7lIVWFOdgcJA&path=%2F400TB-Udemy&isSelected=true", description: "Access a collection of educational resources and Udemy courses." },
+          { id: 5, heading: "Excel all triks", website: "https://www.youtube.com/watch?v=FawxeTR2ewY", description: "Master Microsoft Excel with this comprehensive video tutorial on tips and tricks." },
+          { id: 6, heading: "Hacker ChatGPT", website: "https://www.whiterabbitneo.com/sign-in?callbackUrl=https%3A%2F%2Fwww.whiterabbitneo.com%2Fsign-in", description: "Access WhiteRabbitNeo, an AI model specialized for cybersecurity and coding." },
+          { id: 7, heading: "Make free website with hosting", website: "https://www.odoo.com", description: "Build and host your own website for free using Odoo's website builder." },
+          { id: 8, heading: "Video to cartoon", website: "https://lensgo.ai/style-transfer", description: "Transform your videos into cartoon style using AI style transfer." },
+          { id: 9, heading: "Cheap hosting", website: "https://hostingial.com/hosting/#planss", description: "Affordable web hosting plans for your websites and projects." },
+          { id: 10, heading: "Paid apps", website: "https://filecr.com/", description: "Download a wide variety of software and applications." },
+          { id: 11, heading: "Module for Ls patch", website: "https://modules.lsposed.org/", description: "Repository for LSPosed modules to customize Android." },
+          { id: 12, heading: "YouTube", website: "https://www.youtube.com/watch?v=DM8DbOa-264", description: "Watch educational and entertainment videos on YouTube." },
+          { id: 13, heading: "Search internet history", website: "https://whatsmyname.app", description: "Trace usernames across many websites to find digital footprints." },
+          { id: 14, heading: "Online phone numbers", website: "https://onlinesim.io/#try", description: "Receive SMS online with temporary virtual phone numbers." },
+          { id: 15, heading: "Fix all electronics", website: "https://www.ifixit.com", description: "Repair guides and tear-downs for all kinds of electronics." },
+          { id: 16, heading: "Dropshipping in sudia", website: "https://ksadrop.com", description: "Dropshipping services and resources tailored for Saudi Arabia." },
+          { id: 17, heading: "Online tickets buy", website: "https://wego.pk", description: "Book flights and hotels specifically for travelers in Pakistan." },
+          { id: 18, heading: "For hosting php website", website: "https://dash.infinityfree.com/accounts#google_vignette", description: "Free PHP web hosting with MySQL support from InfinityFree." },
+          { id: 19, heading: "Beautyandhealth", website: "https://beautyandhealth.great-site.net", description: "Resources and tips for beauty and health maintenance." },
+          { id: 20, heading: "Github repositories", website: "https://github.com/YouBTech01?tab=repositories", description: "Browse a collection of open-source projects and code repositories." },
+          { id: 21, heading: "Excel AI Chat", website: "https://www.quadratichq.com", description: "Chat with your data using AI-powered spreadsheets." },
+          { id: 22, heading: "Awami okara", website: "https://pser.punjab.gov.pk/register", description: "Registration portal for Punjab social protection services." },
+          { id: 23, heading: "Ollama modelfile", website: "https://github.com/ollama/ollama/blob/main/docs/modelfile.md", description: "Documentation on how to create and customize Ollama models." },
+          { id: 24, heading: "Ollama import", website: "https://github.com/ollama/ollama/blob/main/docs/import.md", description: "Guide for importing custom models into Ollama." },
+          { id: 25, heading: "Mushtarqa khata ki taqseem", website: "https://askfortaqseem.pulse.gop.pk", description: "Punjab government portal for land division and distribution." },
+          { id: 26, heading: "Open-WebUI", website: "http://localhost:8080", description: "Local interface for managing and chatting with LLMs." },
+          { id: 27, heading: "Blockmesh", website: "https://app.blockmesh.xyz/", description: "Decentralized network connectivity tool." },
+          { id: 28, heading: "Gradient-network", website: "https://app.gradient.network/dashboard", description: "Dashboard for managing Gradient network resources." },
+          { id: 29, heading: "X.com", website: "https://x.com/home", description: "The social media platform formerly known as Twitter." },
+          { id: 30, heading: "Teneo rewards", website: "https://dashboard.teneo.pro/rewards", description: "Track and claim rewards on the Teneo platform." },
+          { id: 31, heading: "Get govt certificate fee return", website: "https://certifications.pitb.gov.pk", description: "PITB portal for certification fee reimbursements." },
+          { id: 32, heading: "Courses registration", website: "https://learn.psdf.org.pk/Courses/TraineeRegistration?ProgramID=NR5ASfwOSZ6eQEn8Dmmeqw", description: "Register for vocational training courses under PSDF." },
+          { id: 33, heading: "Get API key", website: "https://openrouter.ai", description: "Get unified API keys for various LLMs via OpenRouter." },
+          { id: 34, heading: "Browser-use github", website: "https://github.com/browser-use/browser-use", description: "Library for controlling browsers programmatically with AI." },
+          { id: 35, heading: "Web-ui github", website: "https://github.com/browser-use/web-ui", description: "Web interface repository for the Browser-use library." },
+          { id: 36, heading: "Openrouter", website: "https://openrouter.ai", description: "Access multiple AI models through a single API." },
+          { id: 37, heading: "n8n", website: "https://n8n.io", description: "Workflow automation tool to connect your apps and data." },
+          { id: 38, heading: "All in one ai tools", website: "https://www.aixploria.com/en/", description: "Directory of the latest AI tools and services." },
+          { id: 39, heading: "Create video", website: "https://omnihuman-lab.github.io", description: "Generate realistic human videos from text or audio." },
+          { id: 40, heading: "Google audio", website: "https://notebooklm.google.com/", description: "AI research assistant that can synthesize audio from notes." },
+          { id: 41, heading: "Image generator", website: "https://notebooklm.google.com/", description: "Generate insights and potentially visuals from your documents." },
+          { id: 42, heading: "Text to video", website: "https://huggingface.co/spaces/ByteDance/AnimateDiff-Lightning", description: "Generate videos from text using AnimateDiff Lightning." },
+          { id: 43, heading: "Image- Leonardo", website: "https://leonardo.ai/", description: "Create production-quality visual assets with AI." },
+          { id: 44, heading: "Video- Hailuoai", website: "https://hailuoai.video/", description: "AI-powered video generation platform." },
+          { id: 45, heading: "Voice over- Poppop", website: "https://poppop.ai/", description: "Generate realistic voiceovers for your content." },
+          { id: 46, heading: "Face Swap- Remaker", website: "https://remaker.ai/", description: "Swap faces in photos and videos easily with AI." },
+          { id: 47, heading: "Face Swap-Vidqu", website: "https://www.vidqu.ai/", description: "High-quality video face swapping tool." },
+          { id: 48, heading: "Voice over", website: "https://ttsopenai.com", description: "Convert text to speech using advanced AI voices." },
+          { id: 49, heading: "Temp email", website: "https://smailpro.com/temporary-email", description: "Get a temporary email address to avoid spam." },
+          { id: 50, heading: "Image to video", website: "https://www.klingai.com", description: "Animate static images into video clips." },
+          { id: 51, heading: "Kaiber", website: "https://kaiber.ai", description: "AI creative lab for animating videos and music visuals." },
+          { id: 52, heading: "Pixverse", website: "https://app.pixverse.ai/", description: "Create stunning videos from text prompts." },
+          { id: 53, heading: "Hailuoai", website: "https://hailuoai.video", description: "Advanced video generation capabilities." },
+          { id: 54, heading: "Visla", website: "https://www.visla.us/ai-video-generator", description: "All-in-one video storytelling platform." },
+          { id: 55, heading: "Voice over", website: "https://ttsfree.com", description: "Free text-to-speech converter with multiple languages." },
+          { id: 56, heading: "Creat animated images", website: "https://www.meta.ai", description: "Create and animate images using Meta's AI tools." },
+          { id: 57, heading: "Html cheat sheet", website: "https://htmlcheatsheet.com/", description: "Interactive HTML cheat sheet with preview." },
+          { id: 58, heading: "Htmlcheatsheet", website: "https://webaim.org/resources/htmlcheatsheet/", description: "Accessibility-focused HTML reference guide." },
+          { id: 59, heading: "Hassan github", website: "https://github.com/hassan0786786?tab=repositories", description: "Personal GitHub portfolio and projects." },
+          { id: 60, heading: "Hassan first project", website: "https://hassan0786786.github.io/My_first_project/", description: "A showcase of a beginner web project." },
+          { id: 61, heading: "Hassan second project", website: "https://hassan0786786.github.io/My_Second_project/", description: "A showcase of a secondary web project." },
+          { id: 62, heading: "Latest font", website: "https://www.dafont.com/new.php?page=5", description: "Download the newest free fonts for your designs." },
+          { id: 63, heading: "Online tutors or online teacher job", website: "https://parhailikhai.com", description: "Platform connecting students with online tutors." },
+          { id: 64, heading: "Chegg", website: "https://www.chegg.com", description: "Textbook rentals and homework help services." },
+          { id: 65, heading: "Beacontutorspk", website: "https://beacontutorspk.com", description: "Tutoring services provider in Pakistan." },
+          { id: 66, heading: "Preply", website: "https://preply.com", description: "Learn languages with online tutors." },
+          { id: 67, heading: "Coursea project", website: "https://github.com/cvanlent?tab=repositories", description: "Repository containing Coursera project assignments." },
+          { id: 68, heading: "Nadra complaints", website: "https://complaints.nadra.gov.pk", description: "File complaints with the National Database & Registration Authority." },
+          { id: 69, heading: "Create video", website: "https://www.hedra.com/app/video", description: "AI tool for creating talking avatars and videos." },
+          { id: 70, heading: "Google studio", website: "https://aistudio.google.com/prompts/new_chat", description: "Experiment with Google's latest AI models." },
+          { id: 71, heading: "HEC application", website: "https://eservices.hec.gov.pk/#/track-application", description: "Track your Higher Education Commission applications." },
+          { id: 72, heading: "For audio voice over", website: "https://vercel.com/docs/ai/elevenlabs", description: "Integrate ElevenLabs voice AI into Vercel projects." },
+          { id: 73, heading: "Make cv online", website: "https://app.qwikresume.com/resume-examples", description: "Create professional resumes quickly online." },
+          { id: 74, heading: "Chat with excel or csv file", website: "https://www.chatcsv.co/?ref=futuretools.io", description: "Analyze your CSV data by chatting with it." },
+          { id: 75, heading: "Made-in-china", website: "https://www.made-in-china.com", description: "Source products directly from Chinese manufacturers." },
+          { id: 76, heading: "Ctoy", website: "https://www.ctoy.com.cn", description: "Marketplace for Chinese toys and games." },
+          { id: 77, heading: "Dhgate", website: "https://www.dhgate.com", description: "Wholesale marketplace for global trade." },
+          { id: 78, heading: "1688", website: "https://www.1688.com", description: "Leading B2B domestic trade marketplace in China." },
+          { id: 79, heading: "All templates video and audio", website: "https://www.psdly.to/elements", description: "Download premium design, video, and audio templates." },
+          { id: 80, heading: "Make video without face", website: "https://faceless.video", description: "Create faceless videos specifically for social media." },
+          { id: 81, heading: "New all ai in one", website: "https://deepai.org", description: "Suite of AI tools for art, text, and code generation." },
+          { id: 82, heading: "Image to video", website: "https://app.klingai.com/global/text-to-audio/new", description: "Convert static images into dynamic videos." },
+          { id: 83, heading: "2d map to 3d map", website: "https://forum.mobilism.org/viewtopic.php?f=432&t=5860246&hilit=planner+5d", description: "Resources for converting 2D floor plans to 3D." },
+          { id: 84, heading: "Create ai voice", website: "https://app.speaktor.com/dashboard", description: "Convert text into natural-sounding speech." },
+
+          { id: 86, heading: "Azag punjab", website: "https://azag.punjab.gov.pk/applications", description: "Punjab government application portal." },
+          { id: 87, heading: "Panel for socail media", website: "https://smmwolfix.com", description: "SMM panel for boosting social media engagement." },
+          { id: 88, heading: "Voice generate", website: "https://www.openai.fm", description: "Generate AI voices and audio content." },
+          { id: 89, heading: "Online radio fm", website: "https://radio.garden/visit/mirpur/cViWCOYu", description: "Explore live radio stations from around the globe." },
+          { id: 90, heading: "Mefil e millad cdr files", website: "https://graficsea.com/mehfil-e-naat-and-milad-pbuh-flex-poster-cdr-file/" , description: "Download vector graphics for religious events."},
+          { id: 91, heading: "Image create with any prompt", website: "https://playground.bfl.ai/image/generate/49f4ae4e-91ca-4b21-b4fc-b89b7fe48f44", description: "Generate images from text prompts using advanced models." },
+          { id: 92, heading: "Find socail media accounts", website: "https://facecheck.id", description: "Search the web for profiles using a photo." },
+          { id: 93, heading: "Free courses", website: "https://www.mindluster.com", description: "Free online courses with certificates." },
+          { id: 94, heading: "Youtube downloder", website: "https://cobalt.tools", description: "Clean, ad-free media downloader for web services." },
+          { id: 95, heading: "Remove data from social media", website: "https://stopncii.org", description: "Tool to prevent the spread of intimate images." },
+          { id: 96, heading: "Animate images", website: "https://labs.google/fx/tools/whisk", description: "Google Lab tool to add motion to images." },
+          { id: 97, heading: "Repair any thing", website: "https://www.ifixit.com", description: "The free repair guide for everything." },
+          { id: 98, heading: "Google courses", website: "https://skillshop.exceedlms.com/student/collection/648823-basics-code?sid_i=0", description: "Official Google training and certifications." },
+          { id: 99, heading: "Live cameras on earth", website: "https://www.earthcam.com/newyears/ts/?cam=tsrobo3_ny2023", description: "View live webcams from famous locations worldwide." },
+          { id: 100, heading: "Create a video", website: "https://app.pixverse.ai/home", description: "AI platform for generative video creation." },
+          { id: 101, heading: "Translate docs", website: "https://www.deepl.com/en/translator/files", description: "Translate full document files accurately." },
+          { id: 102, heading: "Business plan", website: "https://prometai.app", description: "AI assistant for generating business plans." },
+          { id: 103, heading: "Code projects", website: "https://www.yahubaba.com/codeprojects", description: "Download web development projects and source code." },
+          { id: 104, heading: "Compress high pdf", website: "https://avepdf.com/hyper-compress-pdf", description: "Hyper-compress PDF files without losing quality." },
+          { id: 105, heading: "Image generate", website: "https://www.gentube.app", description: "Generate custom images for your projects." },
+          { id: 106, heading: "Create video", website: "https://magiclight.ai", description: "Create videos with AI lighting effects." },
+          { id: 107, heading: "Online numbers", website: "https://onlinesim.one/free_numbers/france/33748575680", description: "Free virtual numbers for SMS verification." },
+          { id: 108, heading: "Find login and password", website: "https://bugmenot.com", description: "Share and find logins to bypass compulsory registration." },
+          { id: 109, heading: "Spam email", website: "https://yopmail.com/en/wm", description: "Disposable email addresses to protect your inbox." },
+          { id: 110, heading: "Online tv all world", website: "https://tv.garden/in/Gc9XUegVi0I6SC", description: "Watch TV channels from around the world." },
+          { id: 111, heading: "Logout all websites at once", website: "http://SUPERLOGOUT.com", description: "Visits logout URLs of major services to log you out." },
+          { id: 112, heading: "Edit image text", website: "https://photext.shop", description: "Edit text within images seamlessly." },
+          { id: 113, heading: "Create website", website: "https://same.new", description: "Instantly start a new website project." },
+          { id: 114, heading: "Paid gpt", website: "https://lmarena.ai/", description: "Compare and test various LLMs side-by-side." },
+          { id: 115, heading: "Create google videos unlimted", website: "https://www.cloudskillsboost.google", description: "Google Cloud learning resources and labs." },
+          { id: 116, heading: "Image in real animate", website: "https://labs.google/fx/tools/whisk", description: "Bring static images to life with AI motion." },
+          { id: 117, heading: "Create website faster", website: "https://huggingface.co/spaces/enzostvs/deepsite", description: "AI tool to generate website layouts quickly." },
+          { id: 118, heading: "Edit image functionally", website: "https://remaker.ai/home/", description: "Functional AI image editing suite." },
+          { id: 119, heading: "Swap image", website: "https://remaker.ai/face-swap-free/", description: "Free tool to swap faces in images." },
+          { id: 120, heading: "Know location anyone", website: "https://iplogger.org", description: "Track IP addresses and locations via links." },
+          { id: 121, heading: "Prompt generator", website: "https://generateprompt.ai/en/", description: "Generate effective prompts for AI models." },
+          { id: 122, heading: "Make ads", website: "https://app.predis.ai", description: "Generate social media ads and posts with AI." },
+          { id: 123, heading: "Buy subscription", website: "http://PakViralhub.com", description: "Marketplace for digital subscriptions." },
+          { id: 124, heading: "Free text to audio", website: "https://speechma.com", description: "Convert text to MP3 audio for free." },
+          { id: 125, heading: "Free text to video", website: "https://app.klingai.com/global/", description: "Generate videos from text descriptions." },
+          { id: 126, heading: "Free music & sound maker", website: "https://labs.google/fx/tools/music-fx-dj", description: "Create music and DJ mixes using Google's AI." },
+          { id: 127, heading: "All photos editing", website: "https://remove.photos", description: "Tools to remove objects or backgrounds from photos." },
+          { id: 128, heading: "Make a full website", website: "https://base44.com", description: "Website building platform for professionals." },
+          { id: 129, heading: "Site map generator", website: "https://www.xml-sitemaps.com", description: "Generate XML sitemaps for SEO." },
+          { id: 130, heading: "New chat gpt", website: "https://manus.im/app", description: "A new interface for chatting with AI models." },
+          { id: 131, heading: "Unlimited all chatgpt models", website: "https://beta.lmarena.ai/", description: "Access various chat models for testing." },
+          { id: 132, heading: "New movies", website: "http://www.hindimovies.to", description: "Streaming platform for movies." },
+          { id: 133, heading: "Download everything", website: "https://ewasion.github.io/opendirectory-finder/#", description: "Search open directories for files." },
+
+          { id: 135, heading: "Edit image according to yours", website: "https://ideogram.ai", description: "Generate images with typography and complex layouts." },
+          { id: 136, heading: "New ai web", website: "https://chat.z.ai", description: "Conversational AI platform." },
+          { id: 137, heading: "Online registery copy", website: "https://rod.pulse.gop.pk", description: "Access land registry records online." },
+          { id: 138, heading: "All android app component", website: "https://m3.material.io", description: "Material Design 3 components and guidelines." },
+          { id: 139, heading: "Image upscale", website: "https://ai.nero.com", description: "Upscale and enhance images using AI." },
+          { id: 140, heading: "Google coder and github fixer", website: "https://jules.google", description: "Google's coding assistant tool." },
+          { id: 141, heading: "Human content writer", website: "https://humbot.ai/humanize-ai", description: "Humanize AI-generated text to bypass detectors." },
+          { id: 142, heading: "Tools website", website: "https://smallseotools.ai/", description: "Collection of SEO and AI writing tools." },
+          { id: 143, heading: "Free ChatGPT", website: "https://chatgptfree.ai/chat", description: "Access ChatGPT functionality for free." },
+          { id: 144, heading: "Add generate for business", website: "https://www.adgenai.com", description: "Generate ad copy and creatives for business." },
+          { id: 145, heading: "Make video from images", website: "https://docs.google.com/videos/u/0/?pli=1", description: "Google Video creation tools." },
+          { id: 146, heading: "Send whatsapp bulk messages", website: "https://www.app.aisensy.com/login", description: "Platform for WhatsApp marketing and support." },
+          { id: 147, heading: "Vector any image", website: "https://www.recraft.ai", description: "Generate and edit vector art with AI." },
+          { id: 148, heading: "Change packing image of brands", website: "https://www.packify.ai", description: "Design custom packaging for your brand." },
+          { id: 149, heading: "Create android app", website: "https://a0.dev", description: "Develop mobile apps using AI assistance." },
+          { id: 150, heading: "Fbr login", website: "https://iris.fbr.gov.pk/login", description: "Login to the Federal Board of Revenue portal." },
+          { id: 151, heading: "Free text to voice", website: "https://ttsmaker.com", description: "Free online text-to-speech converter." },
+          { id: 152, heading: "Free image to video", website: "https://www.klingai.com/global", description: "Transform images into video content." },
+          { id: 153, heading: "Convert image to 3D", website: "https://www.meshy.ai", description: "Create 3D models from 2D images." },
+          { id: 154, heading: "Free text to audio", website: "https://www.openai.fm", description: "Convert text into audio files." },
+          { id: 155, heading: "Text to audio", website: "https://speechgen.io/en/tts-hindi-india", description: "Text-to-speech specifically for Hindi/India." },
+          { id: 156, heading: "Text to audio 5000 words", website: "https://voicertool.com", description: "Long-form text-to-speech conversion." },
+          { id: 157, heading: "Voice cloning", website: "https://fish.audio/app/voice-cloning", description: "Clone voices for realistic audio generation." },
+          { id: 158, heading: "Punjab zameen", website: "https://www.punjab-zameen.gov.pk", description: "Land records system for Punjab." },
+          { id: 159, heading: "Online registry copy", website: "https://rod.pulse.gop.pk", description: "Digital access to property registry documents." },
+          { id: 160, heading: "Cdr converter to old version", website: "http://conversorcdr.com.br", description: "Convert CorelDRAW files to older versions." },
+          { id: 161, heading: "Cdr converter to old version", website: "https://asanconvert.com/#converter", description: "Online file converter for various formats." },
+          { id: 162, heading: "Complete website with preview free", website: "https://huggingface.co/spaces/enzostvs/deepsite", description: "Generate full website previews with AI." },
+          { id: 163, heading: "Create video from image", website: "https://www.pippit.ai/", description: "Make videos from your static images." },
+          { id: 164, heading: "Image editing", website: "https://dreamina.capcut.com/ai-tool/home?", description: "CapCut's AI tool for image editing." },
+          { id: 165, heading: "Image models", website: "https://openart.ai/image/create/openart_photorealistic", description: "Create photorealistic images with OpenArt." },
+          { id: 166, heading: "Bootstap library", website: "https://mdbootstrap.com/docs/standard/navigation/headers", description: "Bootstrap documentation for navigation headers." },
+          { id: 167, heading: "Chat.z.ai", website: "https://chat.z.ai/", description: "Interact with the Z.ai chat assistant." },
+          { id: 168, heading: "Chatglm", website: "https://chatglm.cn/main/alltoolsdetail?lang=en", description: "ChatGLM AI model interface." },
+          { id: 169, heading: "Ernie.baidu", website: "https://ernie.baidu.com", description: "Baidu's ERNIE Bot AI platform." },
+          { id: 170, heading: "New image edit", website: "https://www.lovart.ai", description: "AI art generation and editing tool." },
+          { id: 171, heading: "Create story shorts", website: "https://www.roboneo.com/home", description: "Create short video stories automatically." },
+          { id: 172, heading: "Jobs govt to oversease", website: "https://pmyp.gov.pk", description: "Prime Minister's Youth Programme portal." },
+          { id: 173, heading: "Image mixboard create 10 images", website: "https://labs.google.com/mixboard/welcome", description: "Remix and create images with Google Mixboard." },
+          { id: 174, heading: "Create songs ai", website: "https://singify.fineshare.com", description: "Create AI covers and songs." },
+          { id: 175, heading: "Clone any website", website: "https://softlite.io/clonewebx", description: "Tool to clone website designs for study." },
+          { id: 176, heading: "New text to video", website: "https://kie.ai/playground/veo3", description: "Playground for text-to-video generation." },
+          { id: 177, heading: "Google sheets", website: "https://docs.google.com/spreadsheets/d/1SucsRT0uyc1GxvMh6Ff1MjD2SwMcYm4X/edit?usp=sharing", description: "Access shared Google Spreadsheet resources." },
+          { id: 178, heading: "Find keyword and analysis tool", website: "https://toolerbox.com", description: "SEO tools for keyword finding and analysis." },
+          { id: 179, heading: "HP drivers", website: "https://hpia.hpcloud.hp.com/downloads/driverpackcatalog/HP_Driverpack_Matrix_x64.html", description: "Catalog of HP drivers and software." },
+          { id: 180, heading: "Face swap on video", website: "https://colab.research.google.com/drive/1L4PHcU_1h9R28EwvxHQctKWO26mUd2Xt?usp=sharing#scrollTo=lDYdfL3L71i1", description: "Google Colab notebook for video face swapping." },
+          { id: 181, heading: "Online store whatsapp", website: "https://store.link", description: "Create an online store linked to WhatsApp." },
+          { id: 182, heading: "Online store", website: "https://www.odoo.com", description: "Launch an e-commerce store with Odoo." },
+          { id: 183, heading: "For upscale image", website: "https://picwish.com", description: "Remove backgrounds and upscale images." },
+          { id: 184, heading: "Text to speech", website: "https://filme.imyfone.com/ai-tools/text-to-speech/", description: "iMyFone tool for text-to-speech generation." },
+          { id: 185, heading: "Text to video", website: "https://www.wan-ai.co/wan-2-5", description: "Advanced text-to-video AI model." },
+          { id: 186, heading: "Upscale images", website: "https://designer.microsoft.com", description: "Microsoft Designer tools for image creation." },
+          { id: 187, heading: "Realityripple", website: "https://realityripple.com/", description: "Software and tools by RealityRipple." },
+          { id: 188, heading: "Filepuma", website: "https://www.filepuma.com/", description: "Free software download repository." },
+          { id: 189, heading: "Lo4d", website: "https://www.lo4d.com/", description: "Download free and shareware software." },
+          { id: 190, heading: "Oldergeeks", website: "https://www.oldergeeks.com/index.html", description: "No-nonsense software downloads." },
+          { id: 191, heading: "Clothes sizes", website: "https://freesewing.eu", description: "Open source sewing patterns and sizing." },
+          { id: 192, heading: "Tool websites", website: "https://www.mcstumble.com/tools", description: "Collection of Minecraft related tools." },
+          { id: 193, heading: "Live animal cameras", website: "https://explore.org/livecams/currently-live", description: "Watch live nature and animal cameras." },
+          { id: 194, heading: "Learn any course", website: "https://learn-anything.xyz", description: "Interactive roadmaps to learn any subject." },
+          { id: 195, heading: "Learn hack knowledge", website: "https://www.hacksplaining.com/lessons", description: "Learn about security vulnerabilities interactively." },
+          { id: 196, heading: "Human body information 3d", website: "https://human.biodigital.com", description: "Interactive 3D exploration of the human body." },
+          { id: 197, heading: "Photo lighting", website: "https://photoskop.com", description: "Interactive photography lighting simulator." },
+          { id: 198, heading: "Wifi find", website: "https://wifispc.com", description: "Map of Wi-Fi passwords and hotspots." },
+          { id: 199, heading: "Play online games", website: "https://myemulator.onl", description: "Play retro console games in your browser." },
+          { id: 200, heading: "Developers.google", website: "https://developers.google.com/speed", description: "Google tools for web performance." },
+          { id: 201, heading: "Cloudflare", website: "https://1.1.1.1/dns/", description: "Fast and private DNS resolver by Cloudflare." },
+          { id: 202, heading: "Make your work road map", website: "https://roadmap.sh/ai/course", description: "Developer roadmaps and learning paths." },
+          { id: 203, heading: "Scale to universe all", website: "https://scaleofuniverse.com/en", description: "Explore the scale of the universe interactively." },
+          { id: 204, heading: "Mcp server", website: "https://www.testsprite.com/dashboard/mcp/tests", description: "Dashboard for MCP testing services." },
+          { id: 205, heading: "Free upload image", website: "https://postimages.org", description: "Free image hosting and sharing." },
+          { id: 206, heading: "Image to video", website: "https://artlist.io", description: "Royalty-free music and SFX for videos." },
+          { id: 207, heading: "Linux husnian dark web", website: "https://github.com/hasnain-dark-net?tab=repositories", description: "Security research repositories." },
+          { id: 208, heading: "Read website without pay", website: "https://www.removepaywall.com", description: "Access articles behind paywalls." },
+          { id: 209, heading: "New detail website creations", website: "https://agent.minimax.io", description: "MiniMax AI agent interface." },
+          { id: 210, heading: "New ai chat", website: "https://www.kimi.com/en", description: "Kimi AI chat assistant." },
+          { id: 211, heading: "Remove info from google", website: "https://www.google.com/search?q=mark+vincent+bandibas+remove", description: "Search query for removal of personal data." },
+          { id: 212, heading: "Free courses and certificates", website: "https://www.classcentral.com", description: "Aggregator for online courses and MOOCs." },
+          { id: 213, heading: "Quiz any topic", website: "https://www.sporcle.com/type", description: "Trivia and quizzes on various topics." },
+          { id: 214, heading: "New image and video creater", website: "https://higgsfield.ai/popcorn", description: "Creative AI platform for visual content." },
+          { id: 215, heading: "Make explainer video", website: "https://video.golpoai.com", description: "Create explainer videos with AI." },
+          { id: 216, heading: "Video from images", website: "https://videoinu.com/app/home", description: "Transform images into video sequences." },
+          { id: 217, heading: "Deep researcher on PHD", website: "https://consensus.app", description: "AI search engine for research papers." },
+          { id: 218, heading: "All in one ai tools", website: "https://yupp.ai", description: "Hub for various AI tools and services." },
+          { id: 219, heading: "Free video creater", website: "https://abacus.ai", description: "AI platform for enterprise solutions." },
+          { id: 220, heading: "Online jobs", website: "https://weworkremotely.com/", description: "Remote work job board." },
+          { id: 221, heading: "Video editor jobs", website: "https://ytjobs.co/talent/signup", description: "Find jobs for YouTube video editing." },
+          { id: 222, heading: "Online jobs meeting", website: "https://www.finalroundai.com/interview-copilot", description: "AI copilot for job interviews." },
+          { id: 223, heading: "Web elements react app", website: "https://reactbits.dev", description: "React components and animations library." },
+          { id: 224, heading: "Best sound effects", website: "https://www.101soundboards.com/", description: "Collection of soundboards and sound effects." }
+        ];
+
+        // --- Load tools from Firebase or localStorage ---
+        const getToolsData = () => {
+          try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+              return JSON.parse(stored);
+            }
+          } catch (e) {
+            console.error('Error loading tools from localStorage:', e);
+          }
+          return defaultToolsData;
+        };
+
+        // --- Firebase data listener ---
+        let unsubscribeToolsListener = null;
+        
+        const setupFirebaseListener = () => {
+          // Check if Firebase is available
+          if (window.firebaseDB && window.firebaseCollection && window.firebaseOnSnapshot) {
+            try {
+              console.log('Setting up Firebase listener for index page...');
+              const toolsCollection = window.firebaseCollection(window.firebaseDB, 'tools');
+              
+              // Remove previous listener if exists
+              if (unsubscribeToolsListener) {
+                unsubscribeToolsListener();
+              }
+              
+              // Set up new listener
+              unsubscribeToolsListener = window.firebaseOnSnapshot(toolsCollection, (snapshot) => {
+                const toolsData = [];
+                snapshot.forEach((doc) => {
+                  const tool = doc.data();
+                  tool.id = parseInt(doc.id);
+                  toolsData.push(tool);
+                });
+                
+                // If we have data from Firebase, update localStorage and UI
+                if (toolsData.length > 0) {
+                  console.log('Received', toolsData.length, 'tools from Firebase');
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(toolsData));
+                  // Dispatch storage event to notify other components
+                  window.dispatchEvent(new StorageEvent('storage', {
+                    key: STORAGE_KEY,
+                    newValue: JSON.stringify(toolsData)
+                  }));
+                }
+              }, (error) => {
+                console.error("Error listening to Firebase tools data: ", error);
+              });
+            } catch (error) {
+              console.error("Error setting up Firebase listener: ", error);
+            }
+          } else {
+            console.log('Firebase not available on index page');
+          }
+        };
+
+        // --- Get domain from URL ---
+        const getDomain = (url) => {
+          try {
+            const domain = new URL(url).hostname.replace('www.', '');
+            return domain.length > 25 ? domain.substring(0, 22) + '...' : domain;
+          } catch {
+            return url;
+          }
+        };
+
+        // --- Category Icon Component ---
+        const getCategoryIcon = (category) => {
+          const icons = {
+            'AI & Intelligence': Zap,
+            'Media & Design': Star,
+            'Development & Tech': Wrench,
+            'Education & Learning': Heart,
+            'Social Media': Globe,
+            'Business & Shopping': Tag,
+            'Utilities & General': Layers
+          };
+          return icons[category] || Globe;
+        };
+
+        // --- ToolCard Component ---
+        const ToolCard = ({ tool, isDark }) => {
+          const domain = getDomain(tool.website);
+          
+          return (
+            <div className={`group relative card-shine neon-border rounded-2xl overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 flex flex-col h-[240px] ${isDark ? 'glass-dark' : 'glass-light'}`}>
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-purple-500/0 to-pink-500/0 group-hover:from-indigo-500/10 group-hover:via-purple-500/10 group-hover:to-pink-500/10 transition-all duration-700" />
+              
+              {/* Main Content */}
+              <div className="relative z-10 flex-1 flex flex-col p-5 group-hover:opacity-0 transition-opacity duration-300">
+                {/* Icon with glow effect */}
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-all duration-300 ${isDark ? 'bg-gradient-to-br from-indigo-600/20 to-purple-600/20 text-indigo-400' : 'bg-gradient-to-br from-indigo-100 to-purple-100 text-indigo-600'} group-hover:shadow-lg group-hover:shadow-indigo-500/30`}>
+                   <Globe size={22} />
+                </div>
+                
+                {/* Title with website name */}
+                <h3 className={`font-bold text-lg leading-tight mb-2 line-clamp-2 ${isDark ? 'text-zinc-100' : 'text-slate-800'}`}>
+                  {tool.heading}
+                </h3>
+                
+                {/* Website domain badge */}
+                <div className={`mt-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium w-fit ${isDark ? 'bg-zinc-800/80 text-zinc-400' : 'bg-slate-200 text-slate-600'}`}>
+                  <Globe size={10} />
+                  <span className="truncate max-w-[140px]">{domain}</span>
+                </div>
+              </div>
+              
+              {/* Hover Overlay with glassmorphism */}
+              <div className={`absolute inset-0 backdrop-blur-xl p-5 flex flex-col justify-center items-center text-center translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-20 ${isDark ? 'bg-zinc-900/90' : 'bg-white/90'}`}>
+                <p className={`text-sm mb-4 leading-relaxed line-clamp-3 ${isDark ? 'text-zinc-300' : 'text-slate-600'}`}>
+                  {tool.description || `Visit ${tool.heading} to explore more.`}
+                </p>
+                
+                <a
+                  href={tool.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white rounded-xl text-sm font-semibold transition-all duration-300 shadow-xl shadow-indigo-500/30 hover:shadow-purple-500/40 hover:scale-105"
+                >
+                  <span>Visit Website</span>
+                  <ExternalLink size={14} />
+                </a>
+                
+                {/* Website URL display */}
+                <p className={`mt-3 text-xs truncate max-w-full px-2 ${isDark ? 'text-zinc-500' : 'text-slate-400'}`}>
+                  {domain}
+                </p>
+              </div>
+            </div>
+          );
+        };
+
+        // --- Main App Component ---
+        const App = () => {
+          const [searchQuery, setSearchQuery] = useState('');
+          const [activeCategory, setActiveCategory] = useState('All');
+          const [isDark, setIsDark] = useState(true);
+          const [scrollY, setScrollY] = useState(0);
+          const [toolsData, setToolsData] = useState(getToolsData);
+          const heroImageRef = useRef(null);
+
+          // Listen for storage changes (when admin panel updates data)
+          useEffect(() => {
+            const handleStorageChange = (e) => {
+              if (e.key === STORAGE_KEY || e.key === 'aliDecentToolsUpdate') {
+                setToolsData(getToolsData());
+              }
+            };
+            
+            // Also refresh on focus (in case same tab was used for admin)
+            const handleFocus = () => {
+              setToolsData(getToolsData());
+            };
+            
+            window.addEventListener('storage', handleStorageChange);
+            window.addEventListener('focus', handleFocus);
+            
+            // Set up Firebase listener
+            setupFirebaseListener();
+            
+            return () => {
+              window.removeEventListener('storage', handleStorageChange);
+              window.removeEventListener('focus', handleFocus);
+              // Unsubscribe from Firebase listener
+              if (unsubscribeToolsListener) {
+                unsubscribeToolsListener();
+              }
+            };
+          }, []);
+
+          // Scroll animation effect
+          useEffect(() => {
+            const handleScroll = () => {
+              setScrollY(window.scrollY);
+            };
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
+
+          // Apply dark mode class to body
+          useEffect(() => {
+            document.body.className = isDark ? 'dark' : 'light';
+          }, [isDark]);
+
+          const toggleDark = () => setIsDark(!isDark);
+
+          // Categorize tools
+          const getCategory = (tool) => {
+            const text = (tool.heading + " " + tool.description + " " + tool.website).toLowerCase();
+            
+            if (text.includes('ai') || text.includes('gpt') || text.includes('chat') || text.includes('bot') || text.includes('voice') || text.includes('deep') || text.includes('neural') || text.includes('model') || text.includes('llm') || text.includes('gemini') || text.includes('claude')) return 'AI & Intelligence';
+            if (text.includes('video') || text.includes('image') || text.includes('photo') || text.includes('music') || text.includes('sound') || text.includes('animate') || text.includes('face') || text.includes('cartoon') || text.includes('design') || text.includes('edit')) return 'Media & Design';
+            if (text.includes('github') || text.includes('code') || text.includes('html') || text.includes('css') || text.includes('web') || text.includes('host') || text.includes('api') || text.includes('dev') || text.includes('app') || text.includes('react')) return 'Development & Tech';
+            if (text.includes('course') || text.includes('study') || text.includes('learn') || text.includes('tutor') || text.includes('edu') || text.includes('udemy') || text.includes('certificate')) return 'Education & Learning';
+            if (text.includes('social') || text.includes('youtube') || text.includes('insta') || text.includes('tiktok') || text.includes('whatsapp') || text.includes('facebook') || text.includes('twitter') || text.includes('x.com')) return 'Social Media';
+            if (text.includes('shop') || text.includes('store') || text.includes('buy') || text.includes('business') || text.includes('money') || text.includes('dropship') || text.includes('job')) return 'Business & Shopping';
+            return 'Utilities & General';
+          };
+
+          const filteredTools = useMemo(() => {
+            let tools = toolsData;
+            if (searchQuery) {
+              const lowerQuery = searchQuery.toLowerCase();
+              tools = tools.filter((tool) =>
+                tool.heading.toLowerCase().includes(lowerQuery) ||
+                tool.website.toLowerCase().includes(lowerQuery)
+              );
+            }
+            return tools;
+          }, [searchQuery, toolsData]);
+
+          const sections = useMemo(() => {
+            const grouped = {};
+            const categoriesOrder = ['AI & Intelligence', 'Media & Design', 'Development & Tech', 'Education & Learning', 'Social Media', 'Business & Shopping', 'Utilities & General'];
+            categoriesOrder.forEach(cat => grouped[cat] = []);
+
+            filteredTools.forEach(tool => {
+              const cat = getCategory(tool);
+              if (!grouped[cat]) grouped[cat] = [];
+              grouped[cat].push(tool);
+            });
+
+            Object.keys(grouped).forEach(key => {
+              if (grouped[key].length === 0) delete grouped[key];
+            });
+            return grouped;
+          }, [filteredTools]);
+
+          const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+          const scrollToSection = (id) => {
+            const element = document.getElementById(id);
+            if (element) {
+              setActiveCategory(id);
+              const yOffset = -100;
+              const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+              window.scrollTo({ top: y, behavior: 'smooth' });
+            }
+          };
+
+          return (
+            <div className={`min-h-screen transition-colors duration-300 ${isDark ? 'text-zinc-200' : 'text-slate-800'} selection:bg-indigo-500/30`}>
+              {/* Animated Background */}
+              <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+                <div className={`absolute top-[-30%] left-[-20%] w-[70%] h-[70%] rounded-full blur-[150px] transition-colors duration-500 ${isDark ? 'bg-indigo-900/20' : 'bg-indigo-200/50'}`} style={{animation: 'float 8s ease-in-out infinite'}} />
+                <div className={`absolute bottom-[-30%] right-[-20%] w-[70%] h-[70%] rounded-full blur-[150px] transition-colors duration-500 ${isDark ? 'bg-purple-900/20' : 'bg-purple-200/50'}`} style={{animation: 'float 10s ease-in-out infinite reverse'}} />
+                <div className={`absolute top-[40%] left-[60%] w-[40%] h-[40%] rounded-full blur-[120px] transition-colors duration-500 ${isDark ? 'bg-pink-900/10' : 'bg-pink-200/30'}`} style={{animation: 'float 12s ease-in-out infinite'}} />
+              </div>
+
+              {/* Fixed Top Bar with Dark Mode Toggle */}
+              <div className={`fixed top-0 left-0 right-0 z-50 ${isDark ? 'glass-dark' : 'glass-light'}`}>
+                <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <DynamicLogo isDark={isDark} />
+                    <div>
+                      <h1 className="text-lg md:text-xl font-bold" style={{ fontFamily: 'Orbitron, sans-serif' }}>
+                        <span className="logo-gradient">Ali Decent</span>
+                        <span className={isDark ? 'text-zinc-300' : 'text-slate-700'}> Tools</span>
+                      </h1>
+                      <p className={`text-xs ${isDark ? 'text-zinc-500' : 'text-slate-500'}`}>Your Ultimate Resource Hub</p>
+                    </div>
+                  </div>
+                  <DarkModeToggle isDark={isDark} toggleDark={toggleDark} />
+                </div>
+              </div>
+
+              {/* Full Page Animated Background Gradient */}
+              <div className="fixed inset-0 -z-20 overflow-hidden">
+                <BackgroundGradientAnimation
+                  gradientBackgroundStart={isDark ? "rgb(108, 0, 162)" : "rgb(200, 220, 255)"}
+                  gradientBackgroundEnd={isDark ? "rgb(0, 17, 82)" : "rgb(255, 255, 255)"}
+                  firstColor="18, 113, 255"
+                  secondColor="221, 74, 255"
+                  thirdColor="100, 220, 255"
+                  fourthColor="200, 50, 50"
+                  fifthColor="180, 180, 50"
+                  pointerColor="140, 100, 255"
+                  size="80%"
+                  blendingValue="hard-light"
+                  interactive={true}
+                />
+                {/* Gradient overlay for text readability */}
+                <div className={`absolute inset-0 ${isDark ? 'bg-gradient-to-b from-zinc-900/50 via-zinc-900/30 to-zinc-900/70' : 'bg-gradient-to-b from-white/50 via-white/30 to-white/70'}`} />
+              </div>
+
+              <div className="relative z-10 flex flex-col min-h-screen">
+                {/* Hero Header */}
+                <header className="pt-[400px] pb-16 px-6 max-w-7xl mx-auto w-full text-center relative">
+                  
+                  {/* Main Title with Gradient Text */}
+                  <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-10" style={{ fontFamily: 'Orbitron, sans-serif' }}>
+                    <span className="logo-gradient drop-shadow-lg">Ali Decent</span>
+                    <span className={`${isDark ? 'text-white' : 'text-slate-900'} drop-shadow-md`}> Tools</span>
+                  </h1>
+                  
+                  {/* Search Bar */}
+                  <div className="max-w-2xl mx-auto relative group mb-10">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl blur-lg opacity-30 group-focus-within:opacity-60 transition-opacity" />
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <Search className={`h-5 w-5 transition-colors ${isDark ? 'text-zinc-500 group-focus-within:text-indigo-400' : 'text-slate-400 group-focus-within:text-indigo-600'}`} />
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Search tools, websites, resources..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className={`block w-full pl-14 pr-5 py-5 rounded-2xl text-lg placeholder-opacity-60 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all shadow-2xl ${isDark ? 'bg-zinc-900/80 border border-zinc-700/50 text-zinc-100 placeholder-zinc-500' : 'bg-white/80 border border-slate-200 text-slate-800 placeholder-slate-400'}`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Category Pills */}
+                  <div className="flex flex-wrap justify-center gap-2 max-w-5xl mx-auto">
+                    {Object.keys(sections).map((cat) => {
+                      const IconComponent = getCategoryIcon(cat);
+                      return (
+                        <button
+                          key={cat}
+                          onClick={() => scrollToSection(cat)}
+                          className={`group/btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 flex items-center gap-2 ${activeCategory === cat 
+                            ? 'bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white shadow-xl shadow-indigo-500/30' 
+                            : isDark 
+                              ? 'bg-zinc-800/70 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200 border border-zinc-700/50'
+                              : 'bg-white/70 text-slate-600 hover:bg-slate-100 hover:text-slate-800 border border-slate-200'
+                          }`}
+                        >
+                          <IconComponent size={14} className={activeCategory === cat ? 'text-white' : 'group-hover/btn:text-indigo-400'} />
+                          {cat}
+                          <span className={`text-xs px-1.5 py-0.5 rounded-md ${activeCategory === cat ? 'bg-white/20' : isDark ? 'bg-zinc-700' : 'bg-slate-200'}`}>
+                            {sections[cat]?.length || 0}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </header>
+
+                <main className="flex-1 px-4 md:px-6 pb-20 w-full max-w-[1800px] mx-auto">
+                  {Object.entries(sections).map(([category, tools]) => {
+                    const IconComponent = getCategoryIcon(category);
+                    return (
+                      <div key={category} id={category} className="mb-20 scroll-mt-32">
+                        {/* Category Header */}
+                        <div className={`flex items-center gap-4 mb-8 pb-4 mx-2 border-b ${isDark ? 'border-zinc-800/50' : 'border-slate-200'}`}>
+                          <div className={`p-3 rounded-xl ${isDark ? 'bg-gradient-to-br from-indigo-600/20 to-purple-600/20' : 'bg-gradient-to-br from-indigo-100 to-purple-100'}`}>
+                            <IconComponent size={24} className={isDark ? 'text-indigo-400' : 'text-indigo-600'} />
+                          </div>
+                          <div>
+                            <h2 className={`text-2xl md:text-3xl font-bold ${isDark ? 'text-zinc-100' : 'text-slate-800'}`}>{category}</h2>
+                            <p className={`text-sm ${isDark ? 'text-zinc-500' : 'text-slate-500'}`}>
+                              {`Explore ${tools.length} curated resources`}
+                            </p>
+                          </div>
+                          <span className={`ml-auto text-sm font-mono px-3 py-1.5 rounded-lg ${isDark ? 'bg-zinc-900 text-indigo-400 border border-zinc-800' : 'bg-slate-100 text-indigo-600 border border-slate-200'}`}>
+                            {tools.length} tools
+                          </span>
+                        </div>
+                        
+                        {/* Tools Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-5">
+                          {tools.map((tool) => (
+                            <ToolCard key={tool.id} tool={tool} isDark={isDark} />
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  
+                  {/* No results state */}
+                  {filteredTools.length === 0 && (
+                    <div className="text-center py-32">
+                      <div className={`w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center ${isDark ? 'bg-zinc-900' : 'bg-slate-100'}`}>
+                        <Search size={40} className={isDark ? 'text-zinc-600' : 'text-slate-400'} />
+                      </div>
+                      <p className={`text-xl mb-2 ${isDark ? 'text-zinc-400' : 'text-slate-600'}`}>No tools found matching</p>
+                      <p className={`text-2xl font-bold mb-6 ${isDark ? 'text-zinc-300' : 'text-slate-700'}`}>"{searchQuery}"</p>
+                      <button 
+                        onClick={() => setSearchQuery('')} 
+                        className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-medium hover:shadow-xl hover:shadow-indigo-500/30 transition-all"
+                      >
+                        Clear Search
+                      </button>
+                    </div>
+                  )}
+                </main>
+
+                {/* Enhanced Footer */}
+                <footer className={`border-t backdrop-blur-xl py-10 ${isDark ? 'border-zinc-800 bg-zinc-900/70' : 'border-slate-200 bg-white/70'}`}>
+                  <div className="max-w-7xl mx-auto px-6">
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+                      {/* Logo and Copyright */}
+                      <div className="flex items-center gap-4">
+                        <DynamicLogo isDark={isDark} />
+                        <div>
+                          <h3 className="font-bold" style={{ fontFamily: 'Orbitron, sans-serif' }}>
+                            <span className="logo-gradient">Ali Decent</span>
+                            <span className={isDark ? 'text-zinc-300' : 'text-slate-700'}> Tools</span>
+                          </h3>
+                          <p className={`text-sm ${isDark ? 'text-zinc-500' : 'text-slate-500'}`}>
+                            © {new Date().getFullYear()} All rights reserved
+                          </p>
+                        </div>
+                      </div>
+                      
+                      {/* Stats */}
+                      <div className={`flex items-center gap-6 text-sm ${isDark ? 'text-zinc-400' : 'text-slate-600'}`}>
+                        <div className="flex items-center gap-2">
+                          <Layers size={16} className="text-indigo-500" />
+                          <span>{toolsData.length} Tools</span>
+                        </div>
+                        <a href="admin.html" className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all ${isDark ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'}`}>
+                          <Wrench size={16} className="text-purple-500" />
+                          <span>Admin</span>
+                        </a>
+                        <a href="commands.html" className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all ${isDark ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'}`}>
+                          <Monitor size={16} className="text-blue-500" />
+                          <span>Commands</span>
+                        </a>
+                        <div className="flex items-center gap-2">
+                          <Sparkles size={16} className="text-yellow-500" />
+                          <span>Curated Collection</span>
+                        </div>
+                      </div>
+                      
+                      {/* Back to Top */}
+                      <button 
+                        onClick={scrollToTop} 
+                        className={`group flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 ${isDark ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'} hover:shadow-lg`}
+                      >
+                        <span>Back to Top</span>
+                        <ArrowUp size={16} className="group-hover:-translate-y-1 transition-transform" />
+                      </button>
+                    </div>
+                    
+                    {/* Bottom tagline */}
+                    <div className={`mt-8 pt-6 text-center border-t ${isDark ? 'border-zinc-800' : 'border-slate-200'}`}>
+                      <p className={`text-sm ${isDark ? 'text-zinc-600' : 'text-slate-400'}`}>
+                        Made with <Heart size={14} className="inline text-pink-500 mx-1" fill="currentColor" /> for developers, creators & power users
+                      </p>
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+    
+    <!-- Floating Scroll Button -->
+    <button 
+      id="scrollButton"
+      class="fixed bottom-8 right-8 z-50 p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 bg-gradient-to-r from-indigo-600 to-purple-600 text-white hidden"
+      title="Back to Top"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+    
+    <script>
+      // Handle scroll button visibility and behavior
+      document.addEventListener('DOMContentLoaded', function() {
+        const scrollButton = document.getElementById('scrollButton');
+        
+        const handleScroll = () => {
+          const currentScrollY = window.scrollY;
+          const isAtBottom = window.innerHeight + currentScrollY >= document.body.offsetHeight - 100;
+          
+          // Show button when scrolled down
+          if (currentScrollY > 300) {
+            scrollButton.classList.remove('hidden');
+          } else {
+            scrollButton.classList.add('hidden');
+          }
+          
+          // Change button icon based on position
+          const svg = scrollButton.querySelector('svg');
+          if (isAtBottom) {
+            // Pointing down (go to top)
+            svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />';
+            scrollButton.title = 'Go to Top';
+          } else {
+            // Pointing up (go to bottom)
+            svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />';
+            scrollButton.title = 'Back to Top';
+          }
+        };
+        
+        // Set up scroll listener
+        window.addEventListener('scroll', handleScroll);
+        
+        // Set up click handler
+        scrollButton.addEventListener('click', () => {
+          const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
+          if (isAtBottom) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+          }
+        });
+      });
+    </script>
+</body>
+</html>

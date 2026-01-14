@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Ali Decent Tools</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="admin.css">
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+      import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+      import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+      
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyDe_uYPCzhzSYWukYMgdNXHRuvGduOIY0w",
+        authDomain: "ali-decent-storage.firebaseapp.com",
+        projectId: "ali-decent-storage",
+        storageBucket: "ali-decent-storage.firebasestorage.app",
+        messagingSenderId: "800572133768",
+        appId: "1:800572133768:web:9f1c2549695745b246aa3d",
+        measurementId: "G-5Z8S16E6YH"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+      
+      // Make Firebase globally available with all needed functions
+      window.firebaseApp = app;
+      window.firebaseDB = db;
+      window.firebaseAuth = auth;
+      window.firebaseCollection = collection;
+      window.firebaseDoc = doc;
+      window.firebaseGetDoc = getDoc;
+      window.firebaseSetDoc = setDoc;
+      window.firebaseOnSnapshot = onSnapshot;
+      window.firebaseDeleteDoc = deleteDoc;
+      window.firebaseSignInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.firebaseSignOut = signOut;
+      window.firebaseOnAuthStateChanged = onAuthStateChanged;
+      
+      // Set flag that Firebase is ready
+      window.firebaseReady = true;
+      window.dispatchEvent(new Event('firebaseReady'));
+      
+      console.log('Firebase initialized successfully!');
+    </script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Login Overlay -->
+    <div class="modal-overlay active" id="loginOverlay">
+        <div class="modal" style="max-width: 420px;">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <div style="width: 100%; text-align: center;">
+                    <div class="logo" style="margin: 0 auto 15px;"></div>
+                    <h3 style="font-size: 1.5rem;">🔐 Admin Access</h3>
+                    <p style="color: var(--dark-muted); font-size: 0.9rem; margin-top: 8px;">Enter password to continue</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="event.preventDefault(); checkPassword();">
+                    <div class="form-group">
+                        <label for="usernameInput">Username</label>
+                        <input type="text" id="usernameInput" placeholder="Enter username" autofocus required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordInput">Password</label>
+                        <input type="password" id="passwordInput" placeholder="Enter admin password" required>
+                        <p class="hint" id="loginError" style="color: #ef4444; display: none;">❌ Incorrect credentials. Try again.</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                        🔓 Unlock Admin Panel
+                    </button>
+                </form>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" class="btn btn-secondary" style="font-size: 0.85rem;">
+                        ← Back to Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Admin Content (hidden until authenticated) -->
+    <div class="container" id="adminContent" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="logo-section">
+                <div class="logo"></div>
+                <div class="logo-text">
+                    <h1>Admin Panel</h1>
+                    <p>Manage Ali Decent Tools</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="importData()">
+                    📥 Import
+                </button>
+                <button class="btn btn-secondary" onclick="exportData()">
+                    📤 Export
+                </button>
+                <button class="btn btn-secondary" onclick="saveSettings()">
+                    💾 Save Settings
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    🌐 View Site
+                </a>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    ➕ Add New Tool
+                </button>
+                <button class="btn btn-danger" onclick="logoutAdmin()" title="Logout">
+                    🚪 Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon purple">📊</div>
+                <h3 id="totalTools">0</h3>
+                <p>Total Tools</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon blue">📁</div>
+                <h3 id="totalCategories">0</h3>
+                <p>Categories</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon pink">🤖</div>
+                <h3 id="aiTools">0</h3>
+                <p>AI Tools</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon green">🎨</div>
+                <h3 id="mediaTools">0</h3>
+                <p>Media Tools</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Tools Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📋 All Tools</h2>
+                    <button class="btn btn-warning btn-sm" onclick="resetToDefault()">
+                        🔄 Reset to Default
+                    </button>
+                </div>
+                <div class="panel-body">
+                    <!-- Search and Filter -->
+                    <div class="search-filter-bar">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="searchInput" placeholder="Search tools by name, URL, or description...">
+                        </div>
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="AI & Intelligence">AI & Intelligence</option>
+                            <option value="Media & Design">Media & Design</option>
+                            <option value="Development & Tech">Development & Tech</option>
+                            <option value="Education & Learning">Education & Learning</option>
+                            <option value="Social Media">Social Media</option>
+                            <option value="Business & Shopping">Business & Shopping</option>
+                            <option value="Utilities & General">Utilities & General</option>
+                        </select>
+                    </div>
+
+                    <!-- Bulk Actions -->
+                    <div class="bulk-actions" id="bulkActions" style="display: none;">
+                        <span class="selected-count" id="selectedCount">0 selected</span>
+                        <button class="btn btn-danger btn-sm" onclick="deleteSelected()">🗑️ Delete Selected</button>
+                        <button class="btn btn-secondary btn-sm" onclick="clearSelection()">✖ Clear Selection</button>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-container" id="toolsTable">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" onclick="toggleSelectAll()">
+                                        </div>
+                                    </th>
+                                    <th style="width: 70px;">ID</th>
+                                    <th>Name</th>
+                                    <th>Website</th>
+                                    <th>Description</th>
+                                    <th style="width: 150px;">Category</th>
+                                    <th style="width: 100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="toolsTableBody">
+                                <!-- Tools will be rendered here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-wrapper" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 15px;">
+                        <span class="pagination-info" id="paginationInfo"></span>
+                        <div class="pagination" id="pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Tool Modal -->
+    <div class="modal-overlay" id="toolModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">➕ Add New Tool</h3>
+                <button class="modal-close" onclick="closeToolModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="toolForm" onsubmit="event.preventDefault(); saveTool();">
+                    <div class="form-group">
+                        <label for="toolHeading">Tool Name *</label>
+                        <input type="text" id="toolHeading" placeholder="Enter tool name" required>
+                        <p class="hint">A short, descriptive name for the tool</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolWebsite">Website URL *</label>
+                        <input type="url" id="toolWebsite" placeholder="https://example.com" required>
+                        <p class="hint">Full URL including https://</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolDescription">Description</label>
+                        <textarea id="toolDescription" placeholder="Enter a brief description of what this tool does..."></textarea>
+                        <p class="hint">A short description to help users understand the tool</p>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeToolModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveTool()">💾 Save Tool</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3>⚠️ Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-confirm">
+                    <div class="icon">🗑️</div>
+                    <h4>Delete this tool?</h4>
+                    <p>You are about to delete <span class="tool-name" id="deleteToolName"></span></p>
+                    <p>This action cannot be undone.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <div class="logo"></div>
+                <div class="logo-text">
+                    <h3>Ali Decent Tools</h3>
+                    <p>© <span id="currentYear"></span> All rights reserved</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="index.html" class="btn btn-secondary">🌐 View Site</a>
+                <a href="commands.html" class="btn btn-secondary">💻 Commands</a>
+            </div>
+        </div>
+    </footer>
+    <!-- Password Protection Script -->
+    <script>
+        const ADMIN_USERNAME = 'doctor';
+        const ADMIN_PASSWORD = 'raza@260286';
+        const AUTH_KEY = 'aliDecentAdminAuth';
+        
+        // Check if already authenticated
+        function checkAuth() {
+            // Check Firebase authentication first
+            if (window.firebaseAuth && window.firebaseOnAuthStateChanged) {
+                window.firebaseOnAuthStateChanged(window.firebaseAuth, (user) => {
+                    if (user) {
+                        console.log('User authenticated via Firebase');
+                        unlockAdmin();
+                    }
+                });
+            } else {
+                // Fallback to localStorage
+                const auth = localStorage.getItem(AUTH_KEY);
+                if (auth === 'true') {
+                    unlockAdmin();
+                }
+            }
+        }
+        
+        // Check password with Firebase
+        async function checkPassword() {
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const error = document.getElementById('loginError');
+            
+            // Try Firebase authentication first
+            if (window.firebaseAuth && window.firebaseSignInWithEmailAndPassword) {
+                try {
+                    await window.firebaseSignInWithEmailAndPassword(
+                        window.firebaseAuth, 
+                        usernameInput.value + "@ali-decent-tools.com", // Create email from username
+                        passwordInput.value
+                    );
+                    console.log('Logged in via Firebase successfully');
+                    unlockAdmin();
+                } catch (error) {
+                    console.log('Firebase auth failed, trying hardcoded credentials:', error.message);
+                    // If Firebase auth fails, check hardcoded credentials as fallback
+                    if (usernameInput.value === ADMIN_USERNAME && passwordInput.value === ADMIN_PASSWORD) {
+                        // Save to localStorage as fallback
+                        localStorage.setItem(AUTH_KEY, 'true');
+                        unlockAdmin();
+                    } else {
+                        showError();
+                    }
+                }
+            } else {
+                // Fallback to hardcoded credentials
+                if (usernameInput.value === ADMIN_USERNAME && passwordInput.value === ADMIN_PASSWORD) {
+                    localStorage.setItem(AUTH_KEY, 'true');
+                    unlockAdmin();
+                } else {
+                    showError();
+                }
+            }
+        }
+        
+        function showError() {
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const error = document.getElementById('loginError');
+            
+            error.style.display = 'block';
+            usernameInput.value = '';
+            passwordInput.value = '';
+            usernameInput.focus();
+            // Shake animation
+            usernameInput.style.animation = 'shake 0.5s';
+            passwordInput.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                usernameInput.style.animation = '';
+                passwordInput.style.animation = '';
+            }, 500);
+        }
+        
+        // Unlock admin panel
+        function unlockAdmin() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('adminContent').style.display = 'block';
+        }
+        
+        // Logout function
+        function logoutAdmin() {
+            // Try Firebase logout first
+            if (window.firebaseAuth && window.firebaseSignOut) {
+                window.firebaseSignOut(window.firebaseAuth).then(() => {
+                    // Also clear localStorage
+                    localStorage.removeItem(AUTH_KEY);
+                    window.location.reload();
+                }).catch((error) => {
+                    console.error("Error signing out: ", error);
+                    // Fallback to localStorage
+                    localStorage.removeItem(AUTH_KEY);
+                    window.location.reload();
+                });
+            } else {
+                // Fallback to localStorage
+                localStorage.removeItem(AUTH_KEY);
+                window.location.reload();
+            }
+        }
+        
+        // Save settings function
+        function saveSettings() {
+            showToast('Settings saved successfully!', 'success');
+        }
+        
+        // Check auth on page load
+        checkAuth();
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();        
+    </script>
+    
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        
+        /* Footer Styles */
+        .admin-footer {
+            background: rgba(15, 15, 25, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--dark-border);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-logo-section .logo {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .footer-logo-section .logo-text h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+        
+        .footer-logo-section .logo-text p {
+            color: var(--dark-muted);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        /* Scroll animation for buttons */
+        .btn {
+            animation: scrollAnimation 0.5s ease-out;
+        }
+        
+        @keyframes scrollAnimation {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive footer */
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>    
+    <!-- Admin JavaScript -->
+    <script src="admin.js"></script>
+</body>
+</html>
